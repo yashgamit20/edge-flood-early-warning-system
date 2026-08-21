@@ -85,13 +85,19 @@ graph LR
     Rain --> HC
     Soil --> Cap
     Stream --> HC
-    HC & Cap & DHT --> DSP
+    HC --> DSP
+    Cap --> DSP
+    DHT --> DSP
     DSP --> FailSafe
     DSP -- "MQTT (Wi-Fi)" --> MQTT
-    MQTT --> API --> DB
-    DB --> Features --> XGB --> Risk
+    MQTT --> API
+    API --> DB
+    DB --> Features
+    Features --> XGB
+    XGB --> Risk
     Risk --> Dash
-    FailSafe --> OLED & Siren
+    FailSafe --> OLED
+    FailSafe --> Siren
 
     classDef blue fill:#0f172a,stroke:#0284c7,stroke-width:1.5px,color:#e0f2fe;
     classDef green fill:#064e3b,stroke:#059669,stroke-width:1.5px,color:#d1fae5;
@@ -231,31 +237,31 @@ $$I_{\text{rain}}(t) = \left(\frac{\Delta R}{\Delta t}\right) \times 3600 = \fra
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Env as Environment
-    participant Sensors as HC-SR04 / Soil / DHT
-    participant MCU as ESP32 Edge Controller
-    participant OLED as SSD1306 OLED (0.96")
-    participant Broker as MQTT Broker / FastAPI
+    actor Env as Catchment Environment
+    participant Sensors as HC-SR04 and Probes
+    participant MCU as ESP32 Edge Node
+    participant OLED as SSD1306 OLED
+    participant Broker as MQTT Broker (FastAPI)
     participant AI as XGBoost ML Engine
-    participant UI as Streamlit Dashboard
+    participant UI as Streamlit UI
 
-    Env->>Sensors: Rain enters catchment vessel; soil absorbs water
+    Env->>Sensors: Rain enters catchment vessel and soil absorbs water
     loop Every 5 Seconds (1 Hz Burst Sampling)
-        Sensors->>MCU: Echo pulse ToF (μs), V_analog, Temp/RH
-        MCU->>MCU: c(T) calculation -> 9-tap Median Filter -> EMA Smoothing
+        Sensors->>MCU: Echo pulse ToF (us), V_analog, Temp and RH
+        MCU->>MCU: Speed scaling, 9-tap Median Filter, EMA Smoothing
         MCU->>MCU: Compute Water Height (h_t), Rain Depth (mm), Intensity (mm/hr)
-        MCU->>OLED: Refresh 128x64 GUI: Height, Intensity, VWC, Status
-        MCU->>MCU: Run Range/Stuck Anomaly Checks & Rate-of-Rise Logic
+        MCU->>OLED: Refresh GUI with Height, Intensity, VWC, Status
+        MCU->>MCU: Run Range/Stuck Anomaly Checks and Rate-of-Rise Logic
     end
     alt Wi-Fi Connected
         MCU->>Broker: Publish JSON Telemetry (QoS 1)
         Broker->>AI: Extract Causal Rolling Features (5m, 15m, 30m)
-        AI->>AI: XGBoost Inference: P(Level_{t+30m} >= Critical | X_t)
-        AI->>UI: Update Risk Dial, Lead Clock, Gauges & Warning FSM
+        AI->>AI: XGBoost Inference: P(Level >= Critical | X_t)
+        AI->>UI: Update Risk Dial, Lead Clock, Gauges, and Warning FSM
     else Network Lost (Offline Fallback)
         MCU->>MCU: Buffer Telemetry to SPIFFS Ring Buffer
         MCU->>OLED: Display OFFLINE WARNING MODE
-        MCU->>MCU: Trigger Local Siren & Red LED if RoR >= 2.5 cm/min
+        MCU->>MCU: Trigger Local Siren and Red LED if RoR >= 2.5 cm/min
     end
 ```
 
