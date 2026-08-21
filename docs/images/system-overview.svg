@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="card-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="accent-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="accent-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="accent-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="accent-rose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="380" rx="16" fill="url(#grad-bg)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Title Banner -->
+  <text x="500" y="42" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" letter-spacing="0.5">
+    EWS-001: END-TO-END SYSTEM OVERVIEW
+  </text>
+  <text x="500" y="64" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    From Physical Catchment Sensing to Predictive Flash-Flood Early Warning
+  </text>
+
+  <!-- Flow Line Connectors -->
+  <line x1="175" y1="190" x2="215" y2="190" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <line x1="375" y1="190" x2="415" y2="190" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <line x1="575" y1="190" x2="615" y2="190" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <line x1="775" y1="190" x2="815" y2="190" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 1: Physical Environment & Catchment -->
+  <g transform="translate(30, 95)">
+    <rect width="145" height="190" rx="12" fill="url(#card-blue)" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="0" y="0" width="145" height="6" rx="3" fill="url(#accent-cyan)"/>
+    <circle cx="72" cy="38" r="20" fill="#083344" stroke="#06b6d4" stroke-width="1.5"/>
+    <path d="M72 26 L79 38 L65 38 Z M72 41 L72 49" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <text x="72" y="75" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="700">1. ENVIRONMENT</text>
+    <text x="72" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Catchment Basin</text>
+    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Funnel Rain Basin</text>
+    <text x="72" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Surface Soil Matrix</text>
+    <text x="72" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Drainage Channel</text>
+  </g>
+
+  <!-- Stage 2: Multi-Sensor Edge Node -->
+  <g transform="translate(230, 95)">
+    <rect width="145" height="190" rx="12" fill="url(#card-blue)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="145" height="6" rx="3" fill="url(#accent-emerald)"/>
+    <circle cx="72" cy="38" r="20" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="62" y="28" width="20" height="20" rx="3" fill="none" stroke="#34d399" stroke-width="2"/>
+    <text x="72" y="75" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="700">2. SENSOR NODE</text>
+    <text x="72" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">ESP32 Controller</text>
+    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">JSN-SR04T Rain Gauge</text>
+    <text x="72" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Capacitive Soil Probe</text>
+    <text x="72" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">DHT22 Temp / RH</text>
+    <text x="72" y="176" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="9" font-weight="600">1 Hz Burst Sampling</text>
+  </g>
+
+  <!-- Stage 3: Edge Processing & Firmware -->
+  <g transform="translate(430, 95)">
+    <rect width="145" height="190" rx="12" fill="url(#card-blue)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="145" height="6" rx="3" fill="url(#accent-amber)"/>
+    <circle cx="72" cy="38" r="20" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+    <path d="M62 42 L68 32 L76 44 L82 34" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="72" y="75" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="700">3. EDGE LOGIC</text>
+    <text x="72" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Signal Conditioning</text>
+    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Temp c(T) Correction</text>
+    <text x="72" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Median + EMA Filter</text>
+    <text x="72" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Depth &amp; Rate Derivation</text>
+    <text x="72" y="176" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9" font-weight="600">Fail-Safe Ring Buffer</text>
+  </g>
+
+  <!-- Stage 4: Cloud / Backend AI Engine -->
+  <g transform="translate(630, 95)">
+    <rect width="145" height="190" rx="12" fill="url(#card-blue)" stroke="#8b5cf6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="145" height="6" rx="3" fill="url(#accent-purple)"/>
+    <circle cx="72" cy="38" r="20" fill="#2e1065" stroke="#8b5cf6" stroke-width="1.5"/>
+    <circle cx="66" cy="36" r="3" fill="#a78bfa"/>
+    <circle cx="78" cy="32" r="3" fill="#a78bfa"/>
+    <circle cx="74" cy="44" r="3" fill="#a78bfa"/>
+    <line x1="66" y1="36" x2="78" y2="32" stroke="#a78bfa" stroke-width="1.5"/>
+    <line x1="66" y1="36" x2="74" y2="44" stroke="#a78bfa" stroke-width="1.5"/>
+    <line x1="78" y1="32" x2="74" y2="44" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="72" y="75" text-anchor="middle" fill="#a78bfa" font-family="sans-serif" font-size="11" font-weight="700">4. PREDICTIVE AI</text>
+    <text x="72" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">XGBoost Engine</text>
+    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">FastAPI Ingestion</text>
+    <text x="72" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Causal Time Features</text>
+    <text x="72" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Risk Probability P(t)</text>
+    <text x="72" y="176" text-anchor="middle" fill="#c4b5fd" font-family="sans-serif" font-size="9" font-weight="600">30-min Hazard Horizon</text>
+  </g>
+
+  <!-- Stage 5: Warning & Presentation -->
+  <g transform="translate(830, 95)">
+    <rect width="140" height="190" rx="12" fill="url(#card-blue)" stroke="#f43f5e" stroke-width="1.5"/>
+    <rect x="0" y="0" width="140" height="6" rx="3" fill="url(#accent-rose)"/>
+    <circle cx="70" cy="38" r="20" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+    <path d="M70 28 L78 44 L62 44 Z M70 35 L70 39 M70 41 L70 42" stroke="#fb7185" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+    <text x="70" y="75" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="11" font-weight="700">5. EARLY WARNING</text>
+    <text x="70" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Dashboard &amp; Alerts</text>
+    <text x="70" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Streamlit Web UI</text>
+    <text x="70" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Color-Coded FSM State</text>
+    <text x="70" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Lead-Time Clock</text>
+    <text x="70" y="176" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="9" font-weight="600">15-25 min Lead Time</text>
+  </g>
+
+  <!-- Bottom Badges / Legend -->
+  <g transform="translate(100, 310)">
+    <rect x="0" y="0" width="800" height="42" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="80" cy="21" r="6" fill="#10b981"/>
+    <text x="95" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Solid-State Sensing</text>
+    
+    <circle cx="270" cy="21" r="6" fill="#06b6d4"/>
+    <text x="285" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Continuous Depth Derivation</text>
+    
+    <circle cx="500" cy="21" r="6" fill="#f59e0b"/>
+    <text x="515" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Causal ML Forecasting</text>
+    
+    <circle cx="700" cy="21" r="6" fill="#f43f5e"/>
+    <text x="715" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Fail-Safe Edge Alerts</text>
+  </g>
+</svg>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="layer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="blue-pill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="cyan-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="emerald-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="purple-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="amber-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 0 L 5 8 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="620" rx="16" fill="url(#bg-grad)" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="500" y="38" text-anchor="middle" fill="#f9fafb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" letter-spacing="0.5">
+    EWS-001: MULTI-TIER SYSTEM ARCHITECTURE
+  </text>
+  <text x="500" y="58" text-anchor="middle" fill="#9ca3af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    Decoupled Sensing, Edge Signal Conditioning, Causal Machine Learning, &amp; Cloud Telemetry
+  </text>
+
+  <!-- Layer 1: Sensor & Transduction Layer -->
+  <g transform="translate(40, 80)">
+    <rect width="920" height="72" rx="10" fill="url(#layer-grad)" stroke="#06b6d4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="72" rx="4" fill="url(#cyan-accent)"/>
+    <text x="24" y="32" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">LAYER 1</text>
+    <text x="24" y="50" fill="#e0f2fe" font-family="sans-serif" font-size="11" font-weight="600">Physical Sensing</text>
+
+    <!-- Component 1 -->
+    <rect x="150" y="14" width="225" height="44" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+    <text x="162" y="32" fill="#bae6fd" font-family="sans-serif" font-size="11" font-weight="600">JSN-SR04T Rain Transducer</text>
+    <text x="162" y="47" fill="#64748b" font-family="sans-serif" font-size="9.5">40 kHz Acoustic Pulse, Funnel Catchment</text>
+
+    <!-- Component 2 -->
+    <rect x="390" y="14" width="220" height="44" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+    <text x="402" y="32" fill="#bae6fd" font-family="sans-serif" font-size="11" font-weight="600">Capacitive Soil Probe (v1.2)</text>
+    <text x="402" y="47" fill="#64748b" font-family="sans-serif" font-size="9.5">1.5 MHz High-Freq Permittivity (VWC %)</text>
+
+    <!-- Component 3 -->
+    <rect x="625" y="14" width="145" height="44" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+    <text x="637" y="32" fill="#bae6fd" font-family="sans-serif" font-size="11" font-weight="600">DHT22 / BME280</text>
+    <text x="637" y="47" fill="#64748b" font-family="sans-serif" font-size="9.5">Temp, RH, Baro Context</text>
+
+    <!-- Component 4 -->
+    <rect x="785" y="14" width="160" height="44" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+    <text x="797" y="32" fill="#bae6fd" font-family="sans-serif" font-size="11" font-weight="600">Channel Level Sensor</text>
+    <text x="797" y="47" fill="#64748b" font-family="sans-serif" font-size="9.5">Non-Contact Open Stream</text>
+  </g>
+
+  <!-- Flow Connector 1 -> 2 -->
+  <line x1="500" y1="152" x2="500" y2="175" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 2: Embedded Edge Controller Layer -->
+  <g transform="translate(40, 180)">
+    <rect width="920" height="85" rx="10" fill="url(#layer-grad)" stroke="#10b981" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="85" rx="4" fill="url(#emerald-accent)"/>
+    <text x="24" y="36" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">LAYER 2</text>
+    <text x="24" y="54" fill="#d1fae5" font-family="sans-serif" font-size="11" font-weight="600">ESP32 Edge MCU</text>
+    <text x="24" y="68" fill="#6ee7b7" font-family="sans-serif" font-size="9">Dual Core @ 240MHz</text>
+
+    <!-- Block 1 -->
+    <rect x="150" y="14" width="180" height="56" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="162" y="34" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Signal Conditioning</text>
+    <text x="162" y="49" fill="#6ee7b7" font-family="sans-serif" font-size="9">9-Tap Running Median Filter</text>
+    <text x="162" y="61" fill="#6ee7b7" font-family="sans-serif" font-size="9">Exponential Moving Average</text>
+
+    <!-- Block 2 -->
+    <rect x="345" y="14" width="200" height="56" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="357" y="34" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Physical Conversions</text>
+    <text x="357" y="49" fill="#6ee7b7" font-family="sans-serif" font-size="9">c(T) = 331.3 + 0.606·T (m/s)</text>
+    <text x="357" y="61" fill="#6ee7b7" font-family="sans-serif" font-size="9">Depth = (H_ref - D)/K_amp</text>
+
+    <!-- Block 3 -->
+    <rect x="560" y="14" width="180" height="56" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="572" y="34" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Quality &amp; Sanity Gating</text>
+    <text x="572" y="49" fill="#6ee7b7" font-family="sans-serif" font-size="9">Stuck Sensor (σ² &lt; 0.001)</text>
+    <text x="572" y="61" fill="#6ee7b7" font-family="sans-serif" font-size="9">Blind Zone Out-of-Range</text>
+
+    <!-- Block 4 -->
+    <rect x="755" y="14" width="190" height="56" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="767" y="34" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Edge Fail-Safe Logic</text>
+    <text x="767" y="49" fill="#6ee7b7" font-family="sans-serif" font-size="9">SPIFFS Ring Buffer (2000 pkts)</text>
+    <text x="767" y="61" fill="#6ee7b7" font-family="sans-serif" font-size="9">Autonomous Buzzer &amp; LED</text>
+  </g>
+
+  <!-- Flow Connector 2 -> 3 -->
+  <line x1="500" y1="265" x2="500" y2="288" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 3: Communication & Telemetry Layer -->
+  <g transform="translate(40, 293)">
+    <rect width="920" height="60" rx="10" fill="url(#layer-grad)" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="60" rx="4" fill="url(#amber-accent)"/>
+    <text x="24" y="28" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">LAYER 3</text>
+    <text x="24" y="46" fill="#fef3c7" font-family="sans-serif" font-size="11" font-weight="600">Telemetry / Comms</text>
+
+    <rect x="150" y="10" width="240" height="40" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+    <text x="162" y="27" fill="#fde68a" font-family="sans-serif" font-size="11" font-weight="600">Wi-Fi (802.11 b/g/n)</text>
+    <text x="162" y="42" fill="#fcd34d" font-family="sans-serif" font-size="9.5">2.4 GHz RF Link, Auto-Reconnect</text>
+
+    <rect x="410" y="10" width="260" height="40" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+    <text x="422" y="27" fill="#fde68a" font-family="sans-serif" font-size="11" font-weight="600">MQTT Protocol (QoS 1)</text>
+    <text x="422" y="42" fill="#fcd34d" font-family="sans-serif" font-size="9.5">Topic: ews/node_01/telemetry (JSON)</text>
+
+    <rect x="690" y="10" width="255" height="40" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+    <text x="702" y="27" fill="#fde68a" font-family="sans-serif" font-size="11" font-weight="600">Optional LoRaWAN Uplink</text>
+    <text x="702" y="42" fill="#fcd34d" font-family="sans-serif" font-size="9.5">SX1262 Long-Range Rural Path</text>
+  </g>
+
+  <!-- Flow Connector 3 -> 4 -->
+  <line x1="500" y1="353" x2="500" y2="376" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 4: Backend Ingestion, Data Science & ML Engine -->
+  <g transform="translate(40, 381)">
+    <rect width="920" height="95" rx="10" fill="url(#layer-grad)" stroke="#8b5cf6" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="95" rx="4" fill="url(#purple-accent)"/>
+    <text x="24" y="38" fill="#a78bfa" font-family="sans-serif" font-size="12" font-weight="700">LAYER 4</text>
+    <text x="24" y="56" fill="#ede9fe" font-family="sans-serif" font-size="11" font-weight="600">Backend &amp; ML</text>
+    <text x="24" y="72" fill="#c4b5fd" font-family="sans-serif" font-size="9">FastAPI + Python</text>
+
+    <!-- Ingestion -->
+    <rect x="150" y="12" width="180" height="70" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="162" y="32" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">FastAPI Ingestion</text>
+    <text x="162" y="48" fill="#a78bfa" font-family="sans-serif" font-size="9.5">Async MQTT Subscriber</text>
+    <text x="162" y="62" fill="#a78bfa" font-family="sans-serif" font-size="9.5">Pydantic Schema Validation</text>
+    <text x="162" y="74" fill="#a78bfa" font-family="sans-serif" font-size="9.5">SQLite / PostgreSQL Store</text>
+
+    <!-- Feature Engineering -->
+    <rect x="345" y="12" width="240" height="70" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="357" y="32" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">Causal Feature Pipeline</text>
+    <text x="357" y="48" fill="#a78bfa" font-family="sans-serif" font-size="9.5">Rolling Rain Sums (5, 15, 30 min)</text>
+    <text x="357" y="62" fill="#a78bfa" font-family="sans-serif" font-size="9.5">Channel Slope &amp; Rate-of-Rise</text>
+    <text x="357" y="74" fill="#a78bfa" font-family="sans-serif" font-size="9.5">Interaction: Rain × Soil Saturation</text>
+
+    <!-- ML Classifier -->
+    <rect x="600" y="12" width="345" height="70" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="612" y="32" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">XGBoost &amp; Ensemble Predictor</text>
+    <text x="612" y="48" fill="#a78bfa" font-family="sans-serif" font-size="9.5">P(Water_Level_{t+30m} ≥ Critical | X_t)</text>
+    <text x="612" y="62" fill="#a78bfa" font-family="sans-serif" font-size="9.5">F1-Score: 0.91 | Mean Lead Time: 24.8 min</text>
+    <text x="612" y="74" fill="#a78bfa" font-family="sans-serif" font-size="9.5">Benchmarked against Dual Rule Baseline</text>
+  </g>
+
+  <!-- Flow Connector 4 -> 5 -->
+  <line x1="500" y1="476" x2="500" y2="499" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-down)"/>
+
+  <!-- Layer 5: Warning Engine, Visualization & Actuation -->
+  <g transform="translate(40, 504)">
+    <rect width="920" height="75" rx="10" fill="url(#layer-grad)" stroke="#f43f5e" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="75" rx="4" fill="#f43f5e"/>
+    <text x="24" y="32" fill="#fb7185" font-family="sans-serif" font-size="12" font-weight="700">LAYER 5</text>
+    <text x="24" y="50" fill="#ffe4e6" font-family="sans-serif" font-size="11" font-weight="600">Warning &amp; UI</text>
+    <text x="24" y="64" fill="#fda4af" font-family="sans-serif" font-size="9">Alert Engine</text>
+
+    <!-- FSM Policy -->
+    <rect x="150" y="10" width="220" height="55" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="162" y="28" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Warning Policy FSM</text>
+    <text x="162" y="44" fill="#fb7185" font-family="sans-serif" font-size="9.5">GREEN (&lt;0.30) → YELLOW (0.30-0.65)</text>
+    <text x="162" y="58" fill="#fb7185" font-family="sans-serif" font-size="9.5">ORANGE (0.65-0.85) → RED (≥0.85)</text>
+
+    <!-- Streamlit Dashboard -->
+    <rect x="385" y="10" width="280" height="55" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="397" y="28" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Streamlit Real-Time Dashboard</text>
+    <text x="397" y="44" fill="#fb7185" font-family="sans-serif" font-size="9.5">Live Gauges: Intensity (mm/hr), Level, VWC</text>
+    <text x="397" y="58" fill="#fb7185" font-family="sans-serif" font-size="9.5">Risk Gauge &amp; Dynamic Lead-Time Countdown</text>
+
+    <!-- Local Physical Alerts -->
+    <rect x="680" y="10" width="265" height="55" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="692" y="28" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Local Physical Alert Output</text>
+    <text x="692" y="44" fill="#fb7185" font-family="sans-serif" font-size="9.5">85dB Piezo Buzzer + SSD1306 OLED</text>
+    <text x="692" y="58" fill="#fb7185" font-family="sans-serif" font-size="9.5">Tricolor Strobe LEDs (Normal / Watch / Danger)</text>
+  </g>
+</svg>

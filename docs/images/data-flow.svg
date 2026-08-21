@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="df-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="df-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="df-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <rect width="1000" height="480" rx="16" fill="url(#df-bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="500" y="38" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" letter-spacing="0.5">
+    EWS-001: END-TO-END DATA FLOW PIPELINE
+  </text>
+  <text x="500" y="58" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    Deterministic Ingestion, Quality Assurance Gating, Causal Feature Windows, &amp; Inference
+  </text>
+
+  <!-- Flow Boxes -->
+  <!-- 1. Physical Domain -->
+  <g transform="translate(30, 90)">
+    <rect width="150" height="340" rx="10" fill="url(#df-card)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="75" y="30" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">1. SENSING</text>
+    <text x="75" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Raw Transduction</text>
+    
+    <rect x="12" y="65" width="126" height="50" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
+    <text x="75" y="86" text-anchor="middle" fill="#bae6fd" font-family="sans-serif" font-size="10" font-weight="600">Rain ToF (μs)</text>
+    <text x="75" y="102" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9">Echo Pulse Width</text>
+
+    <rect x="12" y="125" width="126" height="50" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="75" y="146" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="10" font-weight="600">Soil V_analog (V)</text>
+    <text x="75" y="162" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="9">1.2V - 2.8V DC</text>
+
+    <rect x="12" y="185" width="126" height="50" rx="6" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1"/>
+    <text x="75" y="206" text-anchor="middle" fill="#c7d2fe" font-family="sans-serif" font-size="10" font-weight="600">Temp / RH Data</text>
+    <text x="75" y="222" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="9">1-Wire Digital Stream</text>
+
+    <rect x="12" y="245" width="126" height="50" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
+    <text x="75" y="266" text-anchor="middle" fill="#bae6fd" font-family="sans-serif" font-size="10" font-weight="600">Channel ToF (μs)</text>
+    <text x="75" y="282" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9">Open Stream Level</text>
+  </g>
+
+  <!-- Line 1 -> 2 -->
+  <line x1="180" y1="260" x2="225" y2="260" stroke="#38bdf8" stroke-width="2" marker-end="url(#df-arrow)"/>
+
+  <!-- 2. Edge Signal Processing -->
+  <g transform="translate(230, 90)">
+    <rect width="165" height="340" rx="10" fill="url(#df-card)" stroke="#10b981" stroke-width="1.5"/>
+    <text x="82" y="30" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">2. EDGE MCU</text>
+    <text x="82" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">ESP32 Firmware</text>
+
+    <rect x="12" y="65" width="141" height="50" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="82" y="85" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="10" font-weight="600">Speed Scaling</text>
+    <text x="82" y="100" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="8.5">c = 331.3 + 0.606·T</text>
+
+    <rect x="12" y="125" width="141" height="50" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="82" y="145" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="10" font-weight="600">Median Filter</text>
+    <text x="82" y="160" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="8.5">9-tap Spike Filter</text>
+
+    <rect x="12" y="185" width="141" height="50" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="82" y="205" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="10" font-weight="600">Depth &amp; Intensity</text>
+    <text x="82" y="220" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="8.5">ΔR/Δt · 3600 (mm/hr)</text>
+
+    <rect x="12" y="245" width="141" height="75" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+    <text x="82" y="265" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="10" font-weight="600">Fault &amp; Buffer</text>
+    <text x="82" y="280" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">Range &amp; Spike Gating</text>
+    <text x="82" y="295" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">SPIFFS Ring Buffer</text>
+    <text x="82" y="308" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">Local Siren / LED FSM</text>
+  </g>
+
+  <!-- Line 2 -> 3 -->
+  <line x1="395" y1="260" x2="435" y2="260" stroke="#38bdf8" stroke-width="2" marker-end="url(#df-arrow)"/>
+
+  <!-- 3. Telemetry & Ingestion -->
+  <g transform="translate(440, 90)">
+    <rect width="150" height="340" rx="10" fill="url(#df-card)" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="75" y="30" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">3. TELEMETRY</text>
+    <text x="75" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Ingestion Layer</text>
+
+    <rect x="12" y="75" width="126" height="60" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+    <text x="75" y="98" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="10.5" font-weight="600">MQTT Broker</text>
+    <text x="75" y="115" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">Mosquitto (QoS 1)</text>
+
+    <rect x="12" y="155" width="126" height="60" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="75" y="178" text-anchor="middle" fill="#ddd6fe" font-family="sans-serif" font-size="10.5" font-weight="600">FastAPI Service</text>
+    <text x="75" y="195" text-anchor="middle" fill="#c4b5fd" font-family="sans-serif" font-size="9">JSON Serialization</text>
+
+    <rect x="12" y="235" width="126" height="60" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="75" y="258" text-anchor="middle" fill="#ddd6fe" font-family="sans-serif" font-size="10.5" font-weight="600">Persistence</text>
+    <text x="75" y="275" text-anchor="middle" fill="#c4b5fd" font-family="sans-serif" font-size="9">TimescaleDB / SQLite</text>
+  </g>
+
+  <!-- Line 3 -> 4 -->
+  <line x1="590" y1="260" x2="635" y2="260" stroke="#38bdf8" stroke-width="2" marker-end="url(#df-arrow)"/>
+
+  <!-- 4. Feature Pipeline & ML Inference -->
+  <g transform="translate(640, 90)">
+    <rect width="165" height="340" rx="10" fill="url(#df-card)" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="82" y="30" text-anchor="middle" fill="#a78bfa" font-family="sans-serif" font-size="12" font-weight="700">4. ML ENGINE</text>
+    <text x="82" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Data Science Layer</text>
+
+    <rect x="12" y="65" width="141" height="75" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="82" y="85" text-anchor="middle" fill="#ddd6fe" font-family="sans-serif" font-size="10" font-weight="600">Causal Features</text>
+    <text x="82" y="100" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="8.5">Rain_30m, Max_I_15m</text>
+    <text x="82" y="114" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="8.5">Slope_15m (cm/min)</text>
+    <text x="82" y="128" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="8.5">Rain × Soil Saturation</text>
+
+    <rect x="12" y="150" width="141" height="80" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="82" y="170" text-anchor="middle" fill="#ddd6fe" font-family="sans-serif" font-size="10" font-weight="600">XGBoost Model</text>
+    <text x="82" y="185" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="8.5">Target: H = 30 min</text>
+    <text x="82" y="200" text-anchor="middle" fill="#a78bfa" font-family="sans-serif" font-size="9" font-weight="600">P(Cross ≥ Crit | X_t)</text>
+    <text x="82" y="215" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="9">F1: 0.91 | FAR: 0.07</text>
+
+    <rect x="12" y="240" width="141" height="80" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="82" y="260" text-anchor="middle" fill="#fecdd3" font-family="sans-serif" font-size="10" font-weight="600">Warning FSM</text>
+    <text x="82" y="275" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="9">State Attribution</text>
+    <text x="82" y="290" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="9">Lead Time: 24.8 min</text>
+    <text x="82" y="305" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="9">Degraded Fallback Logic</text>
+  </g>
+
+  <!-- Line 4 -> 5 -->
+  <line x1="805" y1="260" x2="840" y2="260" stroke="#38bdf8" stroke-width="2" marker-end="url(#df-arrow)"/>
+
+  <!-- 5. Visualization -->
+  <g transform="translate(845, 90)">
+    <rect width="125" height="340" rx="10" fill="url(#df-card)" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="62" y="30" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="12" font-weight="700">5. OUTPUT</text>
+    <text x="62" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">User Alerts</text>
+
+    <rect x="10" y="75" width="105" height="65" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="62" y="98" text-anchor="middle" fill="#fecdd3" font-family="sans-serif" font-size="9.5" font-weight="600">Streamlit UI</text>
+    <text x="62" y="114" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Live Gauges</text>
+    <text x="62" y="128" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Lead Clock</text>
+
+    <rect x="10" y="155" width="105" height="65" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="62" y="178" text-anchor="middle" fill="#fecdd3" font-family="sans-serif" font-size="9.5" font-weight="600">Risk States</text>
+    <text x="62" y="194" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="8.5">GREEN / YLW</text>
+    <text x="62" y="208" text-anchor="middle" fill="#f43f5e" font-family="sans-serif" font-size="8.5">ORANGE / RED</text>
+
+    <rect x="10" y="235" width="105" height="75" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="62" y="258" text-anchor="middle" fill="#fecdd3" font-family="sans-serif" font-size="9.5" font-weight="600">Edge Siren</text>
+    <text x="62" y="274" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Piezo Buzzer</text>
+    <text x="62" y="288" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Strobe LEDs</text>
+    <text x="62" y="302" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">OLED Alert</text>
+  </g>
+</svg>

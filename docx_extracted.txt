@@ -1,0 +1,1419 @@
+EWS-001
+Edge AI-Based Multi-SensorFlash-Flood Early Warning System
+IoT sensing + edge processing + time-series ML + risk prediction + early warning
+MINOR PROJECT MASTER DOSSIER
+Industrial-style blueprint for planning, building, validating, integrating, demonstrating, and documenting an 8-week interdisciplinary minor project.
+Version 1.0  |  Baseline date: 18 August 2026  |  Status: Planning Baseline
+Project type: 8-week hardware + data science / ML projectTeam model: Data Science / ML lead + Hardware / Embedded leadPrimary domain: Flash-flood risk monitoring and early warning
+Document Control
+Field
+Value
+Document
+Project Master Dossier
+Project Code
+EWS-001
+Project Title
+Edge AI-Based Multi-Sensor Flash-Flood Early Warning System
+Version
+1.0 — Planning Baseline
+Baseline Date
+18 August 2026
+Planned Duration
+8 weeks
+Project Type
+Interdisciplinary hardware + ML minor project
+Primary Owner
+Project Lead / Student Developer
+Team Composition
+1 Data Science / ML lead + 1 Hardware / Embedded lead
+Lifecycle
+Plan → Build → Integrate → Validate → Demonstrate → Review
+Primary Audience
+Students, mentor, evaluator, recruiter/interviewer
+Safety Position
+Prototype decision-support/early-warning demonstrator; not an authoritative public warning service
+Critical scope principle: EWS-001 is a prototype early-warning system. It detects and predicts monitored flood-risk conditions and demonstrates warning logic; it does not replace official disaster-management authorities or claim operational public-warning status.
+How to Use This Dossier
+This dossier is the single source of truth for the minor project. Chapter 1 establishes the problem and scientific framing; Chapter 2 defines the product and acceptance requirements; Chapter 3 defines hardware, edge, data, ML and software architecture; Chapter 4 defines the eight-week execution plan; Chapter 5 defines the data and telemetry foundation; Chapter 6 defines the experiments and evaluation protocol; Chapter 7 defines engineering, testing, deployment and reproducibility. The appendices define terminology, references, the initial bill of materials, team responsibilities and the final demonstration checklist.
+Table of Contents
+01. Chapter 1 — Project Charter
+02. Chapter 2 — Product Requirements Document (PRD)
+03. Chapter 3 — Architecture & Technical Design
+04. Chapter 4 — Timeline & Execution Plan
+05. Chapter 5 — Data & Telemetry Plan
+06. Chapter 6 — Experiment & Evaluation Plan
+07. Chapter 7 — Engineering & Project Documentation
+08. Appendix A — Glossary
+09. Appendix B — References / Data Sources
+10. Appendix C — Initial Hardware BOM
+11. Appendix D — Team Responsibility Matrix
+12. Appendix E — Final Demonstration Checklist
+Chapter 1 — Project Charter
+1.1 Executive Summary
+EWS-001 is an 8-week interdisciplinary minor project that builds a prototype early-warning system for flash-flood risk using a physical multi-sensor node, edge processing, wireless telemetry and machine learning. The hardware layer measures rainfall, water level and soil/environmental conditions; the embedded layer performs acquisition, basic quality checks and low-latency local logic; the data-science layer converts sensor streams into time-series features and predicts short-horizon flood-risk states.
+The project is intentionally different from a simple threshold-based flood alarm. A threshold system reacts after a single variable crosses a fixed boundary. EWS-001 investigates whether combining rainfall intensity/accumulation, water-level level and rate-of-rise, soil moisture and optional meteorological context can provide earlier and more robust risk signals. The system therefore compares rule-based baselines against interpretable ML models such as Logistic Regression, Random Forest and XGBoost, with an optional temporal model only if the data and schedule justify it.
+The system is designed around an early-warning concept rather than a claim of perfect disaster prediction. It produces a risk probability/score, warning state and supporting evidence. The prototype may later incorporate external weather or remote-sensing data, but the core 8-week deliverable remains a functioning sensor-to-risk pipeline.
+1.2 Problem Statement
+Flash floods can develop rapidly, and a useful early-warning prototype must observe changing environmental conditions continuously rather than rely on a single static threshold. A physical sensor node can provide local measurements such as rainfall, water level and soil moisture, but raw measurements are noisy, incomplete and affected by sensor faults. A data-science layer is therefore required to transform these observations into robust temporal features and a short-horizon risk estimate.
+The project asks: can a low-cost, multi-sensor edge node combined with time-series machine learning provide earlier and more informative flood-risk warnings than simple threshold rules, while remaining reliable enough to operate under intermittent communication or sensor-quality problems?
+1.3 Vision
+Create a compact edge-to-cloud flood-risk early-warning demonstrator in which physical sensors observe environmental precursors, an edge device performs immediate quality/risk checks, a backend performs richer ML analysis, and a warning engine produces interpretable risk levels with confidence and lead-time information.
+1.4 Objectives
+Design and prototype a multi-sensor node using an ESP32-class controller.
+Measure rainfall, water level and soil moisture; include temperature/humidity as supporting context where practical.
+Implement timestamped acquisition, sensor validation, device-health monitoring and local buffering.
+Implement a low-latency communication path using Wi-Fi/MQTT for the prototype, with LoRa as an optional hardware-oriented extension.
+Create time-series features such as cumulative rainfall, water-level rate-of-rise, rolling trends, soil-moisture saturation and variability.
+Establish a rule-based baseline for warning generation.
+Develop and compare Logistic Regression, Random Forest and XGBoost risk models.
+Formulate short-horizon prediction as the probability that a monitored water level will cross a defined danger threshold within a future window.
+Add sensor-anomaly and missing-data handling so device faults are not automatically interpreted as environmental hazards.
+Quantify false alarms, missed events, lead time and reliability using a controlled evaluation protocol.
+Deliver a working dashboard/API and physical demonstration with clear limitations and safety framing.
+1.5 Proposed Warning Formulation
+The preferred ML formulation is short-horizon binary or ordinal risk prediction. For a selected future horizon H, define the event target as whether the monitored water level crosses a predefined critical level within H minutes. Conceptually:
+P( W_(t+H) >= W_critical | X_1:t )
+where X_t may include:
+rainfall intensity / accumulation
+water level
+water-level rate-of-rise
+soil moisture
+temperature / humidity
+pressure
+time-of-day / recent trends
+optional external weather features
+This formulation makes the project an early-warning problem: the model attempts to predict a future hazardous state from information available now.
+1.6 Scope
+In scope:
+One prototype sensing node.
+One selected flood-prone or controlled test scenario.
+Rainfall, water level and soil moisture as primary sensing modalities.
+Temperature/humidity as supporting variables where feasible.
+ESP32-class embedded acquisition.
+Local filtering, sanity checks, health flags and buffering.
+Wi-Fi + MQTT as the default communication path.
+Rule-based warning baseline.
+Logistic Regression, Random Forest and XGBoost.
+Optional LSTM/GRU only after baseline completion.
+Short-horizon risk prediction and warning-state classification.
+Sensor-fault/missing-data handling.
+Dashboard/API and live demonstration.
+Historical/public event data or controlled/synthetic event generation for model development, clearly labeled.
+Out of scope:
+Operational public disaster-warning deployment.
+Replacement of government/authority-issued flood warnings.
+Large multi-node regional network.
+Full hydrodynamic flood simulation.
+High-resolution terrain modeling unless needed for a small supporting analysis.
+Medical, evacuation or life-safety instructions generated autonomously by the model.
+Unverified claims that the model can predict every flood.
+Deep learning as a mandatory component.
+Complex LoRaWAN infrastructure unless the core Wi-Fi/MQTT path is already stable.
+1.7 Stakeholders
+Stakeholder
+Need
+Value
+Student ML lead
+Real sensor time-series problem
+Signal processing, features, ML, evaluation, uncertainty
+Hardware/embedded lead
+Real physical system
+Sensors, MCU, interfaces, communication, power, firmware
+Mentor/evaluator
+Defensible academic project
+Clear problem, baselines, experiments and limitations
+Research audience
+Early-warning methodology
+Sensor fusion, lead-time analysis, fault tolerance
+Recruiter/interviewer
+Evidence of engineering breadth
+End-to-end edge + ML system
+1.8 Success Criteria / KPIs
+KPI
+Target / Direction
+Why
+Sensor reliability
+Stable acquisition over final demonstration window
+Physical system credibility
+Telemetry reliability
+Track packet loss, gaps and reconnects
+Embedded/IoT credibility
+Event detection
+Report precision, recall, F1 and false-alarm rate
+Warning quality
+Lead time
+Measure median/mean warning lead time on evaluated events
+Early-warning value
+Calibration
+Risk probabilities should be evaluated for calibration if data permit
+Confidence credibility
+Model improvement
+ML should be compared against rule baseline
+Demonstrates DS value
+Robustness
+Evaluate missing/noisy sensor cases
+Real-world resilience
+Reproducibility
+Final metrics rebuild from versioned experiment
+Academic credibility
+1.9 Risks
+Risk
+Likelihood
+Impact
+Mitigation
+No real flood events during 8 weeks
+High
+High
+Use historical event datasets and controlled physical water/rain experiments; clearly separate simulation from real events
+Water-level sensor affected by foam/surface conditions
+Medium
+High
+Bench-test sensor, filtering, placement validation
+Rain sensor is too simplistic
+Medium
+Medium
+Use calibrated tipping-bucket or reliable rainfall module if available; treat simple rain sensor as prototype only
+Sensor drift/failure
+Medium
+High
+Health flags, redundancy where feasible, anomaly checks
+Dataset too small for deep learning
+High
+High
+Use tree/linear models; deep model optional
+False alarms
+High
+High
+Optimize threshold on validation set; report precision/recall and event-level metrics
+Communication loss
+Medium
+High
+Local buffer + edge warning mode
+Scope creep
+High
+High
+One node, one hazard, one target, one geography/scenario
+Unsafe water/electrical setup
+Low
+High
+Use low-voltage isolated hardware, safe test rig and supervised physical experiments
+1.10 Definition of Success
+EWS-001 is successful when the team can demonstrate a physical multi-sensor node, reliable telemetry, a time-series feature pipeline, a rule-based baseline, at least one validated ML risk model, measurable event/lead-time performance and a warning interface. The final evaluation must explicitly state whether ML improves over the rule baseline and how the system behaves under missing or faulty sensor inputs.
+Chapter 2 — Product Requirements Document (PRD)
+2.1 Product Overview
+EWS-001 consists of a sensing/edge device and an early-warning analytics platform. The physical node observes local environmental conditions; the edge firmware validates measurements and can issue a local degraded-mode warning; the backend stores and analyzes time-series data; the ML engine estimates short-horizon flood risk; the warning engine converts the risk into a controlled warning state.
+2.2 User Journeys
+Journey A — Live Monitoring
+Power node.
+Initialize sensors and validate status.
+Acquire readings at configured intervals.
+Run edge sanity checks.
+Attach timestamp and sequence number.
+Transmit telemetry.
+Display current measurements and node health.
+Journey B — Early Warning
+Receive current sensor window.
+Compute rolling/rate/cumulative features.
+Run risk model.
+Estimate probability of future threshold crossing.
+Apply warning policy.
+Display risk, evidence and lead-time estimate.
+Record the event and model run ID.
+Journey C — Sensor Fault
+Detect missing/stuck/out-of-range sensor.
+Mark measurement quality.
+Use remaining valid sensors if the model supports degraded mode.
+Lower confidence or enter degraded warning state.
+Log the fault separately from environmental risk.
+Journey D — Historical Evaluation
+Load event/non-event time series.
+Construct causal features using only information available before the prediction time.
+Generate predictions.
+Measure event detection, false alarms and lead time.
+Compare against rule-based baseline.
+Inspect failure cases.
+2.3 Functional Requirements
+ID
+Requirement
+Priority
+Acceptance Criteria
+FR-01
+Acquire rainfall
+P0
+Timestamped rainfall observations available
+FR-02
+Acquire water level
+P0
+Timestamped water-level observations available
+FR-03
+Acquire soil moisture
+P0
+Timestamped soil-moisture observations available
+FR-04
+Acquire support environment variables
+P1
+T/RH available where hardware permits
+FR-05
+Device health telemetry
+P0
+Node status, RSSI/power/sensor state reported
+FR-06
+Local buffering
+P1
+Recent observations survive short communication loss
+FR-07
+MQTT telemetry
+P0
+Backend receives structured messages
+FR-08
+Rule-based warning baseline
+P0
+Configurable threshold logic produces warning state
+FR-09
+ML risk prediction
+P0
+Model returns probability/risk class
+FR-10
+Lead-time evaluation
+P0
+System reports event detection time vs event onset
+FR-11
+Sensor anomaly handling
+P1
+Bad sensor values are flagged
+FR-12
+Dashboard/API
+P1
+Live values, risk and health are visible
+FR-13
+Experiment tracking
+P1
+Run metadata and metrics are versioned
+2.4 Non-Functional Requirements
+Category
+Requirement
+Acceptance
+Latency
+Edge path should be low-latency
+Measure acquisition-to-warning latency
+Reliability
+Recover from transient network loss
+Reconnect and/or buffer demonstrated
+Traceability
+Warnings tied to sensor/model version
+Warning record contains run/model/device IDs
+Interpretability
+Risk has supporting features
+Feature importance or explanation available
+Safety
+Prototype does not autonomously instruct life-safety actions
+UI/report states limitations
+Reproducibility
+Experiments rerunnable
+Pinned environment + split + model artifact
+2.5 Warning-State Design
+State
+Meaning
+Example System Behavior
+GREEN — NORMAL
+Low predicted hazard probability
+Continue monitoring
+YELLOW — WATCH
+Elevated risk / concerning trend
+Increase monitoring; show evidence
+ORANGE — WARNING
+High predicted probability of future threshold crossing
+Trigger prototype alert; log event
+RED — CRITICAL
+Very high risk / threshold nearly reached or crossed
+Trigger local prototype alarm and highest-priority dashboard state
+Warning-state thresholds must be selected from validation data and documented. The colors are interface states, not official government warning categories.
+2.6 Acceptance Criteria
+Physical node acquires all P0 variables.
+Raw telemetry is persisted and traceable.
+Rule-based baseline is reproducible.
+At least one ML model is trained without temporal leakage.
+Event-level precision, recall, F1, false-alarm rate and lead time are reported.
+Missing/faulty sensor behavior is tested.
+Final dashboard distinguishes current observations from predicted future risk.
+Final report clearly distinguishes real, historical, simulated and controlled-test events.
+Chapter 3 — Architecture & Technical Design
+3.1 Architecture Principles
+Separate physical measurement, edge processing, backend analytics and warning policy.
+Use multiple sensor modalities rather than one threshold variable.
+Prefer causal/forward-looking features for prediction.
+Start with rules and interpretable ML before deep learning.
+Treat uncertainty and sensor quality as part of the warning system.
+Keep local emergency logic simple and auditable.
+Never allow a failed sensor to silently become a false hazard signal.
+3.2 Proposed Technology Stack
+Layer
+Primary Choice
+Alternative
+Reason
+MCU
+ESP32
+STM32 + communication module
+Fast prototype + Wi-Fi
+Rainfall
+Tipping-bucket rain gauge preferred
+Validated rain sensor/module
+Cumulative rainfall is useful for time-series features
+Water level
+Ultrasonic level sensor
+Pressure/depth sensor
+Non-contact prototype measurement
+Soil moisture
+Capacitive soil-moisture sensor
+Industrial probe
+Saturation/context feature
+Environment
+Digital T/RH sensor
+BME280-class
+Context
+Communication
+Wi-Fi + MQTT
+LoRa/LoRaWAN
+Fast 8-week path; LoRa optional
+Backend
+Python + FastAPI
+Flask
+API + ML integration
+Storage
+PostgreSQL/SQLite + Parquet
+DuckDB
+Time-series + analytics
+ML
+scikit-learn + XGBoost
+LightGBM/PyTorch
+Strong tabular baselines
+Dashboard
+Streamlit or React/MapLibre
+Next.js
+Fast prototype
+Deployment
+Docker
+Local processes
+Reproducibility
+3.3 Sensor Node Architecture
+ENVIRONMENT
+                         |
+        +----------------+----------------+
+        |                |                |
+     Rainfall        Water Level      Soil Moisture
+        |                |                |
+        +----------------+----------------+
+                         |
+                   T / RH (optional)
+                         |
+                       ESP32
+                         |
+             +-----------+-----------+
+             |                       |
+        Signal checks          Device health
+             |                       |
+             +-----------+-----------+
+                         |
+                 timestamp/sequence
+                         |
+                    Wi-Fi / LoRa
+                         |
+                        MQTT
+3.4 Hardware Responsibilities
+Component
+Responsibility
+Outputs
+Rain gauge
+Measure rainfall rate/cumulative rainfall
+Rainfall events / accumulation
+Water-level sensor
+Measure surface level
+Water-level time series
+Soil-moisture sensor
+Estimate ground wetness
+Moisture level
+ESP32
+Acquisition/control/communication
+Telemetry + edge state
+Power subsystem
+Stable operation
+Reliable node
+Enclosure/siting
+Protect sensors and maintain valid measurement geometry
+Deployable prototype
+Firmware
+Sampling, validation, buffering, communication
+Versioned device behavior
+Optional local alarm
+Prototype warning output
+Buzzer/LED/display state
+3.5 End-to-End Architecture
+PHYSICAL SENSOR NODE
+       +-----------------------------------+
+       | Rain | Water | Soil | T/RH        |
+       |              |                    |
+       |             ESP32                 |
+       |     filtering + health checks    |
+       |     optional edge risk model     |
+       +----------------+------------------+
+                        |
+                 Wi-Fi / LoRa
+                        |
+                       MQTT
+                        |
+                        v
+                +---------------+
+                |  Ingestion    |
+                +-------+-------+
+                        |
+                 Raw time series
+                        |
+                 +------+------+
+                 |             |
+                 v             v
+             Data QA      Device health
+                 |
+                 v
+          Feature engineering
+                 |
+       +---------+----------+
+       |                    |
+       v                    v
+ Historical/event data   Optional weather
+       |                    |
+       +---------+----------+
+                 |
+                 v
+             ML engine
+                 |
+                 v
+        Flood risk probability
+                 |
+          +------+------+
+          |             |
+          v             v
+      Warning policy  Lead-time
+          |             |
+          +------+------+
+                 v
+          Dashboard/API
+                 |
+        Prototype alert output
+3.6 Time-Series Feature Engineering
+Feature Group
+Examples
+Purpose
+Rainfall
+5/15/30/60-min accumulation, intensity, dry-spell duration
+Capture forcing
+Water level
+Current level, rolling mean, max, slope, rate-of-rise
+Capture hydrologic response
+Soil moisture
+Current, rolling mean, saturation proxy, rate of change
+Capture antecedent wetness
+Cross-sensor
+Rainfall × moisture, rainfall × water-rise, lagged response
+Capture interactions
+Temporal
+Hour, day-of-week, season/event window
+Context
+Quality
+Missing count, sensor status, packet gap
+Model reliability
+Optional weather
+Forecast rainfall, pressure, wind, humidity
+Additional context if available
+3.7 Lead-Time Formulation
+For a selected horizon H, the target may be defined as:
+target_t(H) = 1 if max(WATER_LEVEL[t+1 : t+H]) >= W_CRITICAL
+             0 otherwise
+The exact threshold and horizon must be selected from the physical test setup and available event/reference data. Multiple horizons such as 15, 30 and 60 minutes may be evaluated only after the core horizon is stable.
+3.8 ML Pipeline
+Raw time series
+      |
+      v
+Quality control
+      |
+      v
+Windowing / causal features
+      |
+      +-------------------+
+      |                   |
+      v                   v
+Rule baseline        ML baseline
+                      |
+               Logistic Regression
+                      |
+                Random Forest
+                      |
+                    XGBoost
+                      |
+             optional LSTM/GRU
+                      |
+                      v
+             Risk probability
+                      |
+                      v
+             Warning policy
+3.9 Edge vs Cloud Responsibilities
+Task
+Edge
+Backend
+Sensor acquisition
+Yes
+No
+Range / sanity checks
+Yes
+Yes
+Recent rolling features
+Yes, lightweight
+Yes
+Immediate local threshold alarm
+Yes
+Yes
+Full ML inference
+Optional
+Yes in V1
+Model training
+No
+Yes
+Historical analysis
+No
+Yes
+Dashboard
+No
+Yes
+Model updates
+No
+Yes
+Offline warning mode
+Yes
+No
+The preferred V1 architecture is edge sensing + basic edge quality/rule logic + backend ML. Full TinyML inference on the ESP32 is an optional V2 experiment after the data-science pipeline is validated.
+3.10 Telemetry Payload
+{
+  "node_id": "EWS_NODE_01",
+  "firmware_version": "0.1.0",
+  "sequence": 18421,
+  "timestamp_utc": "2026-09-15T10:15:00Z",
+  "rainfall_mm": 7.4,
+  "rainfall_15m_mm": 21.8,
+  "water_level_cm": 41.2,
+  "soil_moisture_pct": 78.4,
+  "temperature_c": 29.7,
+  "relative_humidity_pct": 81.2,
+  "wifi_rssi_dbm": -61,
+  "battery_v": 4.91,
+  "sensor_status": "OK",
+  "quality_flags": []
+}
+3.11 Warning Event Record
+{
+  "event_id": "EWS_2026_001",
+  "node_id": "EWS_NODE_01",
+  "timestamp_utc": "2026-09-15T10:20:00Z",
+  "risk_probability": 0.87,
+  "warning_state": "WARNING",
+  "horizon_minutes": 30,
+  "model_version": "xgb_v1.2",
+  "trigger_features": [
+    "water_level_rate_high",
+    "rainfall_30m_high",
+    "soil_moisture_high"
+  ],
+  "sensor_quality": "GOOD"
+}
+3.12 Data Model
+Entity
+Key Fields
+Purpose
+device_registry
+node_id, hardware, firmware, install location
+Device identity
+sensor_observation_raw
+node_id, sequence, timestamp, raw values
+Immutable observations
+sensor_quality
+node_id, timestamp, flags, diagnostics
+Measurement trust
+feature_window
+timestamp, node_id, feature vector, cutoff
+Model inputs
+event_label
+event_id, onset, severity, source
+Evaluation target
+prediction
+run_id, timestamp, probability, horizon
+Model output
+warning_event
+event_id, state, probability, lead time
+Warning record
+device_event
+node_id, timestamp, fault/reconnect
+Operational history
+3.13 API
+Endpoint
+Method
+Purpose
+POST /telemetry
+POST
+Ingest sensor telemetry
+GET /devices/{id}
+GET
+Latest device state
+GET /observations
+GET
+Time-series observations
+GET /risk
+GET
+Current risk estimate
+GET /warnings
+GET
+Warning history
+GET /events/{id}
+GET
+Event details
+GET /evaluation/{run_id}
+GET
+Metrics and experiment metadata
+GET /health
+GET
+Backend health
+Chapter 4 — Timeline & Execution Plan
+4.1 Eight-Week Baseline
+Week
+Goal
+Hardware / Embedded
+Data Science / ML
+Deliverables
+Exit Criteria
+1 — Freeze
+Scope + feasibility
+Select sensors, MCU, communication; bench tests
+Define target/horizon, datasets, labels, evaluation
+Architecture + BOM + data schema
+Critical dependencies resolved
+2 — Node MVP
+Acquire data
+Sensor integration, timestamping, local log
+Historical/event data pipeline; exploratory analysis
+Working node + initial dataset
+Stable sensor readings
+3 — Telemetry
+End-to-end flow
+Wi-Fi/MQTT, reconnect, buffering
+Ingestion, QA, storage
+Live telemetry pipeline
+Repeatable end-to-end transmission
+4 — Features + baseline
+Build prediction foundation
+Edge filtering + local threshold logic
+Causal windows, feature engineering, rule baseline
+Baseline risk system
+No leakage; rule baseline evaluated
+5 — ML models
+Model risk
+Hardware reliability hardening
+LogReg + RF + XGBoost
+Model comparison
+Best baseline frozen
+6 — Early warning
+Measure lead time
+Optional local alert output
+Future-threshold prediction, event metrics, calibration
+Warning engine + evaluation
+Lead-time and false-alarm results
+7 — Robustness
+Fault tolerance
+Sensor fault simulation, comms loss tests
+Missing-data/anomaly handling, error analysis
+Integrated demo candidate
+Failure modes documented
+8 — Release
+Validation + documentation
+Final physical demo
+Held-out evaluation, dashboard, report, README
+Release candidate
+All acceptance gates pass
+4.2 Milestone Gates
+Gate
+Question
+Evidence
+G0
+Can the selected hardware and datasets support the project?
+Bench test + dataset access report
+G1
+Can the node acquire trustworthy signals?
+Repeated sensor test
+G2
+Can telemetry survive normal network interruptions?
+Packet/reconnect log
+G3
+Is the prediction target causally constructed?
+Feature/label leakage audit
+G4
+Does ML beat or complement the rule baseline?
+Held-out metrics
+G5
+Can the system provide useful lead time without excessive false alarms?
+Event-level analysis
+G6
+Does degraded sensor/communication mode behave safely?
+Fault-injection tests
+G7
+Is the final result reproducible and clearly scoped?
+Clean rebuild + report
+4.3 Workstreams
+Workstream
+Owner
+Main Outputs
+Hardware
+Hardware lead
+Node, firmware, sensor integration, power, enclosure
+Embedded/IoT
+Hardware lead + joint
+MQTT, buffering, device health
+Data
+ML lead
+Event datasets, labels, QA, feature store
+ML
+ML lead
+Baselines, risk models, evaluation
+Integration
+Joint
+End-to-end pipeline
+Documentation
+Joint
+Hardware report + scientific report + README
+4.4 Weekly Operating Rhythm
+Weekly dependency and risk review.
+Every ML experiment begins with a question and baseline.
+Every hardware feature is validated with a repeatable test.
+Every integration milestone produces a working artifact.
+Freeze the evaluation protocol before final model selection.
+Week 8 is for validation/release, not new architecture.
+Chapter 5 — Data & Telemetry Plan
+5.1 Data Strategy
+A major constraint is that eight weeks may not contain a natural flood event. The project therefore separates data into three classes: historical/public event data for model development, controlled physical experiments for hardware validation, and live node observations for end-to-end demonstration. These classes must never be presented as equivalent evidence.
+5.2 Data Classes
+Data Class
+Use
+Strength
+Limitation
+Historical/public event data
+Train/evaluate temporal ML
+Contains real event patterns
+May lack exact local sensor modalities
+Controlled water/rain test
+Validate hardware and signal response
+Repeatable
+Not a real flood
+Live field sensor data
+Demonstrate system operation
+Real physical telemetry
+May contain no disaster event
+Weather data
+Context / optional forecasting
+Long time coverage
+Spatial/temporal resolution
+5.3 Candidate External Data
+Historical rainfall and water-level records from appropriate government/open datasets where accessible.
+India Meteorological Department or other authoritative rainfall sources where access permits.
+Central Water Commission / relevant hydrological observations where available.
+ERA5 meteorological reanalysis for contextual variables.
+Copernicus Sentinel products only if a satellite variable is scientifically justified and accessible.
+Historical disaster/event reports may support event labeling but should not be treated as sensor ground truth without validation.
+Exact data sources, licensing and access must be frozen during Week 1. This dossier does not assume that every listed source will be accessible to the team.
+5.4 Data Schema
+Field Group
+Examples
+Rule
+Time
+timestamp_utc, sequence
+UTC, monotonic sequence where possible
+Rainfall
+rainfall_mm, rolling sums
+Unit explicitly stored
+Water
+water_level_cm, rate_of_rise
+Sensor geometry/version stored
+Soil
+soil_moisture_pct
+Sensor-specific calibration documented
+Environment
+temperature_c, RH
+Unit/range validation
+Health
+sensor_status, RSSI, battery
+Never silently dropped
+Features
+rain_30m, water_slope, moisture_mean
+Generated only from past/current data
+Labels
+future_threshold_crossing, event_id
+Created using future window only after feature cutoff
+Prediction
+probability, horizon, model_version
+Versioned
+5.5 Feature/Label Leakage Prevention
+The most important data-science rule is causality. At time t, a prediction must use only data available at or before t. The future water level used to define an event label must never appear in the feature window.
+At time t:
+FEATURE WINDOW:
+rainfall[t-k:t]
+water_level[t-k:t]
+soil_moisture[t-k:t]
+weather[t-k:t]
+LABEL:
+1 if max(water_level[t+1:t+H]) >= W_CRITICAL
+0 otherwise
+Do not use future rainfall totals as present features unless an external forecast issued at time t is available.
+Do not randomly split overlapping windows across train and test without checking temporal leakage.
+Keep a final chronological test period untouched.
+Document event labeling logic.
+5.6 Sensor Quality Controls
+Check
+Method
+Action
+Range
+Physical/sensor limits
+Flag
+Stuck sensor
+Low variance over long window
+Flag
+Sudden jump
+Rate-of-change threshold
+Flag/review
+Missing
+Timestamp/sequence gap
+Record missingness
+Communication
+Packet sequence/RSSI
+Track gap
+Cross-sensor inconsistency
+Compare trends
+Flag possible fault
+Water sensor geometry
+Known reference distance
+Validate during installation
+5.7 Event Definition
+A project event should be defined before model training. A simple V1 definition is a future crossing of a selected water-level threshold within a specified horizon. Event onset, peak, duration and recovery should be stored where the dataset supports them. Event-level evaluation is preferred over treating every five-minute row as an independent sample.
+Chapter 6 — Experiment & Evaluation Plan
+6.1 Research Questions
+ID
+Question
+Evidence
+RQ1
+Can multi-sensor features detect rising flood risk earlier than a single threshold?
+Lead-time comparison
+RQ2
+Does ML improve event detection over rule-based logic?
+Precision/recall/F1/false alarms
+RQ3
+Which sensor modalities contribute most?
+Feature ablation
+RQ4
+Can the system remain useful with a failed/missing sensor?
+Fault-injection evaluation
+RQ5
+Can probabilities be interpreted as meaningful risk scores?
+Calibration/Brier score if data permit
+RQ6
+Does an edge-first architecture reduce warning latency?
+Latency measurements
+6.2 Hypotheses
+Hypothesis
+Comparison
+H1: Multi-sensor ML outperforms single-variable threshold logic
+Rule baseline vs best ML
+H2: Water-level rate-of-rise + rainfall accumulation improves early warning
+Ablation of dynamic features
+H3: Soil moisture improves performance during antecedent-wet conditions
+With vs without soil moisture
+H4: Fault-aware logic reduces false alarms during sensor failures
+Standard vs fault-aware pipeline
+H5: Local edge logic reduces response latency compared with cloud-only warning
+Edge vs backend timing
+6.3 Baseline Models
+Model
+Inputs
+Purpose
+Rule threshold
+Water level and/or rainfall thresholds
+Simple operational baseline
+Logistic Regression
+Engineered time-series features
+Interpretable ML baseline
+Random Forest
+Same feature family
+Nonlinear baseline
+XGBoost
+Same feature family
+Primary candidate
+LSTM/GRU — optional
+Sequences/windows
+Only if sufficient data and time
+6.4 Feature Ablation Matrix
+Experiment
+Rain
+Water
+Soil
+Environment
+Purpose
+A
+✓
+✓
+✗
+✓
+Core physical sensing
+B
+✓
+✓
+✓
+✓
+Full sensor fusion
+C
+✓
+✗
+✓
+✓
+Test water-level dependence
+D
+✗
+✓
+✓
+✓
+Test rainfall dependence
+E
+✓
+✓
+✓
+✗
+Test environmental-context contribution
+The most important comparison is A vs B. It answers whether soil moisture adds information to the core rainfall + water-level system.
+6.5 Evaluation Metrics
+Metric
+Meaning
+Why
+Precision
+Fraction of predicted warning events that are true events
+Controls false alarms
+Recall
+Fraction of true events detected
+Controls missed hazards
+F1
+Balance of precision/recall
+Useful single summary
+False alarm rate
+Warnings without event
+Critical for trust
+Miss rate
+Events without warning
+Critical for safety framing
+Lead time
+Warning time before event onset/threshold crossing
+Core early-warning metric
+Brier score
+Probability quality
+Evaluates risk probabilities
+Calibration curve
+Predicted probability vs observed frequency
+Checks whether 0.8 means roughly 80%
+Latency
+Sensor-to-warning time
+Edge/IoT engineering metric
+Packet loss
+Telemetry reliability
+Hardware metric
+6.6 Event-Level Evaluation
+Do not count every five-minute prediction as a separate success. Group predictions belonging to the same hazard event. A warning is useful if it occurs before the event and remains within an acceptable false-alarm policy. Report both row-level classification metrics and event-level detection/lead-time metrics.
+6.7 Robustness Tests
+Remove water-level data for a controlled interval.
+Remove rainfall data.
+Inject missing packets.
+Inject noisy/spiky sensor values.
+Simulate communication outage.
+Compare standard vs fault-aware warning logic.
+Measure degradation in recall, false alarms and lead time.
+6.8 Model Explainability
+For tree models, use feature importance and optionally SHAP to understand whether the model is relying on physically plausible variables such as rainfall accumulation, water-level trend and soil moisture. Explainability is diagnostic, not proof of causality.
+6.9 Final Experiment Table
+Experiment
+Baseline
+Proposed
+Primary Metrics
+E1 Sensor response
+Raw sensors
+Filtered sensors
+Noise, lag, stability
+E2 Rule warning
+Threshold rules
+—
+Precision, recall, lead time
+E3 ML warning
+Rule baseline
+XGBoost
+F1, false alarms, lead time
+E4 Modality ablation
+Core sensors
+Add soil/environment
+Metric delta
+E5 Fault injection
+Normal system
+Missing/noisy sensors
+Performance degradation
+E6 Edge latency
+Backend-only
+Edge rule + backend ML
+Latency
+Chapter 7 — Engineering & Project Documentation
+7.1 Recommended Repository Structure
+edge-flood-early-warning/
+  firmware/
+    src/
+    include/
+    platformio.ini
+  backend/
+    api/
+    mqtt/
+    ingestion/
+    schemas/
+  src/
+    data/
+    qc/
+    features/
+    labels/
+    models/
+    warning/
+    evaluation/
+    anomaly/
+  data/
+    raw/          # ignored
+    interim/
+    processed/
+  experiments/
+  dashboards/
+  tests/
+    firmware/
+    backend/
+    data/
+    models/
+  docs/
+    hardware/
+    experiments/
+    adr/
+  configs/
+  notebooks/
+  infra/
+  README.md
+  pyproject.toml
+  docker-compose.yml
+7.2 Firmware Workflow
+Test each sensor independently.
+Test sensor + ESP32 interfaces.
+Validate timestamps and sequence numbers.
+Implement range/stuck/jump checks.
+Implement telemetry payload.
+Implement MQTT connection and reconnect.
+Add local buffering.
+Add optional local warning output.
+Freeze firmware version for final evaluation.
+7.3 Testing Strategy
+Layer
+What to Test
+Evidence
+Sensor
+Range, repeatability, response
+Bench test
+Firmware
+Sampling, payload, health logic
+Unit/integration tests
+Communication
+MQTT, reconnect, packet gaps
+Telemetry test log
+Data
+Schema, labels, causality
+Data validation report
+ML
+Split, feature order, inference
+Model test suite
+Warning
+Threshold policy, alert transitions
+Scenario tests
+Fault tolerance
+Missing/noisy sensors
+Fault injection report
+E2E
+Physical node → warning UI
+Final demo script
+7.4 Deployment
+The prototype can run locally on a laptop/desktop or small server: MQTT broker → FastAPI ingestion → time-series storage → ML inference → warning engine → dashboard. The ESP32 node remains physically independent enough to continue local sensing and basic threshold/health logic during short backend outages.
+7.5 Monitoring
+Last-seen timestamp per node.
+Packet gap count.
+Sensor fault count.
+MQTT reconnect count.
+Current water level and rate-of-rise.
+Current rainfall accumulation.
+Current risk probability and warning state.
+Model version.
+Warning event history.
+Data freshness.
+7.6 Troubleshooting
+Symptom
+Likely Cause
+First Check
+Fix
+Water level unstable
+Surface/geometry/noise
+Sensor placement + raw waveform
+Filtering/reposition
+Rainfall stuck
+Sensor/interface fault
+Pulse count/status
+Repair/restart
+False warnings
+Noisy feature/model threshold
+Feature distributions + event labels
+Recalibrate policy
+Missed warning
+Weak features/threshold
+Recall + feature importance
+Review model/features
+Good random split, poor temporal split
+Leakage
+Split audit
+Use chronological split
+No live alert
+Backend/network loss
+Device health + broker
+Use edge degraded mode
+Sensor failure mistaken for hazard
+No quality logic
+Fault flags
+Enable anomaly/quality gating
+7.7 Definition of Done
+Physical node acquires P0 sensors.
+Telemetry is reliable enough for the final demonstration.
+Rule-based baseline exists.
+ML model exists and is evaluated with a causal split.
+Event-level metrics and lead time are reported.
+Fault/missing-data behavior is tested.
+Warning states are visible and versioned.
+Dashboard/API and physical alert demonstration work.
+Documentation and limitations are complete.
+7.8 Post-Project Review
+The final review should answer: Which sensors actually contributed? How much lead time was achieved? What was the false-alarm burden? Did ML improve over rules? What happened when a sensor failed? How much latency did edge processing save? What data would be required for a real deployment? Which components should become V2, such as LoRa, TinyML, multiple nodes, terrain context or external forecasts?
+Appendix A — Glossary
+Term
+Meaning
+EWS
+Early Warning System
+EWS-001
+This project's identifier
+Flash flood
+Rapid-onset flooding that can develop over a short time period
+Early warning
+Information issued early enough to support preparedness/response; this prototype focuses on detection/monitoring/prediction and warning-state demonstration
+Lead time
+Time between a warning and the defined event onset/threshold crossing
+Rate-of-rise
+Change in water level per unit time
+Cumulative rainfall
+Rainfall accumulated over a defined preceding time window
+Edge AI
+AI/analytics performed near the data source rather than only in a remote cloud
+MQTT
+Lightweight publish/subscribe messaging protocol used for IoT
+IoT
+Internet of Things
+False alarm
+Warning issued without the defined event occurring
+Miss
+Event that was not warned for within the required policy
+Brier score
+Mean squared error of probabilistic predictions
+Temporal holdout
+Evaluation on a future time period excluded from training
+Fault injection
+Intentional simulation of sensor/communication failures for robustness testing
+Causal feature
+A feature available at prediction time and not derived from future information
+XGBoost
+Gradient-boosted decision-tree implementation commonly used for tabular ML
+Appendix B — References / Data Sources
+The following sources informed the project framing and technical design. Access, licensing, current specifications and exact datasets must be re-checked before implementation.
+Source
+URL
+Role
+UNDRR — Early Warning System terminology
+https://www.undrr.org/terminology/early-warning-system
+Defines the broader components of an early-warning system and supports the distinction between a prototype and a full operational warning system.
+Sensors — IoT-Based Early Warning Systems Review
+https://www.mdpi.com/1424-8220/22/6/2124
+Supports the use of IoT, edge/fog processing, sensor fusion and fault-tolerance considerations in early-warning architectures.
+Sensors — IoT Flood Monitoring / Early Warning Research
+https://www.mdpi.com/1424-8220/23/17/7475
+Supports multi-sensor flood monitoring concepts including rainfall, water-level and soil-related sensing.
+Sensors — IoT and Disaster Monitoring Research
+https://www.mdpi.com/1424-8220/26/3/893
+Supports the research direction of integrating heterogeneous sensing and remote data for flood-related prediction.
+Copernicus Climate Data Store — ERA5
+https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+Candidate meteorological context source.
+CPCB / Indian air-quality sources
+https://cpcb.nic.in/
+Listed only as contextual data-source knowledge from the parent project's ecosystem; not a core flood data source.
+ESP32 — Espressif
+https://www.espressif.com/en/products/socs/esp32/specifications
+MCU connectivity/peripheral reference.
+MQTT.org
+https://mqtt.org/
+IoT telemetry protocol reference.
+Appendix C — Initial Hardware BOM
+Planning BOM only. Exact parts and prices should be frozen after local availability and bench testing.
+Item
+Recommended Choice
+Qty
+Purpose
+Priority
+MCU
+ESP32 development board
+1
+Acquisition + Wi-Fi
+P0
+Rainfall
+Tipping-bucket rain gauge preferred
+1
+Rainfall intensity/accumulation
+P0
+Water level
+Ultrasonic waterproof level sensor
+1
+Water-level monitoring
+P0
+Soil moisture
+Capacitive soil-moisture sensor/probe
+1
+Antecedent wetness
+P0
+T/RH
+Digital temperature/RH sensor
+1
+Environmental context
+P1
+Local storage
+microSD or flash
+1
+Offline buffer
+P1
+Power
+Stable low-voltage supply
+1
+Node operation
+P0
+Alert output
+LED + buzzer/display
+1
+Local prototype warning
+P1
+Enclosure
+Protected ventilated enclosure
+1
+Physical prototype
+P1
+Optional LoRa
+LoRa module/ESP32 LoRa board
+1
+Remote communication experiment
+P2
+Appendix D — Team Responsibility Matrix
+Work Package
+ML/Data Lead
+Hardware/Embedded Lead
+Joint
+Problem definition
+Lead
+Contribute
+Approve
+Sensor selection
+Review
+Lead
+Approve
+Circuit/prototype
+—
+Lead
+Test
+Firmware
+Review
+Lead
+—
+Telemetry schema
+Lead
+Lead
+Approve
+MQTT/backend
+Lead
+Contribute
+Integrate
+Data QA
+Lead
+Contribute health logic
+Review
+Feature engineering
+Lead
+Provide sensor metadata
+—
+ML models
+Lead
+—
+Review
+Edge logic
+Contribute model/rules
+Lead
+Integrate
+Warning policy
+Lead
+Contribute hardware constraints
+Approve
+Fault injection
+Analyze
+Implement
+Joint
+Dashboard/API
+Lead
+Device status integration
+Integrate
+Final evaluation
+Lead
+Operational metrics
+Joint
+Final demo
+Risk/ML system
+Physical node
+Joint
+Appendix E — Final Demonstration Checklist
+Power and initialize the sensor node.
+Show live rainfall, water level and soil-moisture measurements.
+Show device health and telemetry sequence.
+Demonstrate MQTT transmission.
+Demonstrate a controlled rising-water/rainfall scenario.
+Show rule-based warning baseline.
+Show ML risk probability and warning-state transition.
+Show lead-time calculation for an evaluated event.
+Demonstrate one sensor/communication fault and degraded behavior.
+Show dashboard with current state, risk probability, supporting features and warning history.
+Explain false alarms, misses, limitations and why this is a prototype rather than an operational public warning service.
+Appendix F — Research Framing & Novelty
+F.1 Core Research Question
+Can an edge-enabled multi-sensor node combined with causal time-series machine learning provide earlier and more reliable short-horizon flood-risk warnings than fixed threshold logic, while maintaining graceful degradation under sensor or communication faults?
+F.2 Proposed Contribution
+Physical multi-sensor acquisition rather than a software-only disaster model.
+Dynamic time-series features such as rainfall accumulation and water-level rate-of-rise.
+Comparison of rule-based and ML-based warning approaches.
+Event-level lead-time evaluation rather than only row-level classification accuracy.
+Explicit sensor-fault and communication-loss testing.
+Edge-first architecture for low-latency local logic.
+Optional integration of external weather/remote-sensing information without making it a hard dependency for V1.
+F.3 What Would Count as a Negative Result?
+A scientifically useful result does not require the ML model to outperform every baseline. Examples of valid negative findings include: soil moisture adds little predictive value at the selected site; XGBoost does not materially improve over logistic regression; edge inference saves little latency; or sensor faults dominate model performance. The project should report such findings honestly and use them to define V2.

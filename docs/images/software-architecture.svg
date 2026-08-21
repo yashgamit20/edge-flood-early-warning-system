@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sw-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080e1a"/>
+      <stop offset="100%" stop-color="#111c2e"/>
+    </linearGradient>
+    <linearGradient id="sw-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="sw-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <rect width="1000" height="520" rx="16" fill="url(#sw-bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="500" y="38" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" letter-spacing="0.5">
+    EWS-001: COMPREHENSIVE SOFTWARE ARCHITECTURE
+  </text>
+  <text x="500" y="58" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    Embedded FreeRTOS Firmware, Async Backend Microservices, &amp; Interactive Analytics
+  </text>
+
+  <!-- Left Column: Embedded Firmware (C++ / ESP-IDF / Arduino) -->
+  <g transform="translate(30, 85)">
+    <rect width="290" height="400" rx="12" fill="url(#sw-card)" stroke="#10b981" stroke-width="1.5"/>
+    <text x="145" y="28" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">EMBEDDED FIRMWARE</text>
+    <text x="145" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">ESP32 SoC (C++ / FreeRTOS)</text>
+
+    <!-- Task 1 -->
+    <rect x="15" y="58" width="260" height="60" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="25" y="78" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Task_SensorAcquisition (Core 1)</text>
+    <text x="25" y="93" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">1 Hz Hardware Timers, Ultrasonic Ping,</text>
+    <text x="25" y="106" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">1-Wire DHT22, 12-bit ADC Oversampling</text>
+
+    <!-- Task 2 -->
+    <rect x="15" y="128" width="260" height="60" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="25" y="148" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Task_SignalConditioning</text>
+    <text x="25" y="163" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">Acoustic Temp Scaling, 9-Tap Median Filter,</text>
+    <text x="25" y="176" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">EMA Smoothing, Depth &amp; Rate Derivation</text>
+
+    <!-- Task 3 -->
+    <rect x="15" y="198" width="260" height="60" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="25" y="218" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Task_FailSafeAlert</text>
+    <text x="25" y="233" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">Dual-Threshold Rate-of-Rise Alarm Engine,</text>
+    <text x="25" y="246" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">2N2222 Buzzer Driver, Tricolor LED FSM</text>
+
+    <!-- Task 4 -->
+    <rect x="15" y="268" width="260" height="60" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="25" y="288" fill="#a7f3d0" font-family="sans-serif" font-size="11" font-weight="600">Task_TelemetryClient (Core 0)</text>
+    <text x="25" y="303" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">Async MQTT Client (PubSubClient), Auto Reconnect,</text>
+    <text x="25" y="316" fill="#6ee7b7" font-family="sans-serif" font-size="9.5">SPIFFS Ring Buffer Offline Persistence</text>
+
+    <!-- Task 5 -->
+    <rect x="15" y="338" width="260" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="358" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" font-weight="600">OLED Status Driver</text>
+    <text x="25" y="373" fill="#94a3b8" font-family="sans-serif" font-size="9">Adafruit SSD1306 I2C Library (128x64 GUI)</text>
+  </g>
+
+  <!-- Flow Connector Left -> Middle -->
+  <line x1="320" y1="285" x2="355" y2="285" stroke="#38bdf8" stroke-width="2" marker-end="url(#sw-arrow)"/>
+
+  <!-- Middle Column: Backend & ML Engine (Python / FastAPI / XGBoost) -->
+  <g transform="translate(360, 85)">
+    <rect width="320" height="400" rx="12" fill="url(#sw-card)" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="160" y="28" text-anchor="middle" fill="#a78bfa" font-family="sans-serif" font-size="13" font-weight="700">BACKEND &amp; PREDICTIVE AI</text>
+    <text x="160" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Python 3.11 + FastAPI + Scikit-Learn / XGBoost</text>
+
+    <!-- Ingestion Module -->
+    <rect x="15" y="58" width="290" height="60" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="25" y="78" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">MQTT Ingestion Service</text>
+    <text x="25" y="93" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">paho-mqtt Async Client, Pydantic Schema Validation,</text>
+    <text x="25" y="106" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">TimescaleDB / SQLite Raw Observation Store</text>
+
+    <!-- Feature Engine -->
+    <rect x="15" y="128" width="290" height="65" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="25" y="148" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">Causal Feature Engineering Pipeline</text>
+    <text x="25" y="163" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">Rolling Accumulations: 5m, 15m, 30m, 60m Sums</text>
+    <text x="25" y="176" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">Channel Rate-of-Rise Slopes, Soil VWC Indices</text>
+    <text x="25" y="188" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">Cross-Interaction: Rain × Soil Saturation Proxy</text>
+
+    <!-- ML Inference -->
+    <rect x="15" y="203" width="290" height="65" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="25" y="223" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">Supervised XGBoost Classifier</text>
+    <text x="25" y="238" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">Horizon: 30 min | P(Water_Level ≥ Critical | X_t)</text>
+    <text x="25" y="251" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">SHAP Feature Attribution &amp; Probability Calibrator</text>
+    <text x="25" y="263" fill="#34d399" font-family="sans-serif" font-size="9.5">Precision: 0.89 | Recall: 0.93 | Lead Time: 24.8m</text>
+
+    <!-- REST & WebSocket API -->
+    <rect x="15" y="278" width="290" height="52" rx="6" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+    <text x="25" y="298" fill="#ddd6fe" font-family="sans-serif" font-size="11" font-weight="600">FastAPI REST &amp; WebSocket Endpoints</text>
+    <text x="25" y="313" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">GET /telemetry, GET /risk, POST /control,</text>
+    <text x="25" y="325" fill="#c4b5fd" font-family="sans-serif" font-size="9.5">WS /ws/live_feed (Real-Time Push)</text>
+
+    <!-- Anomaly Gating -->
+    <rect x="15" y="340" width="290" height="46" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+    <text x="25" y="358" fill="#fde68a" font-family="sans-serif" font-size="10.5" font-weight="600">Sensor Anomaly &amp; Fault Gating</text>
+    <text x="25" y="373" fill="#fcd34d" font-family="sans-serif" font-size="9">Stuck Sensor &amp; Packet Gap Fallback Degradation</text>
+  </g>
+
+  <!-- Flow Connector Middle -> Right -->
+  <line x1="680" y1="285" x2="705" y2="285" stroke="#38bdf8" stroke-width="2" marker-end="url(#sw-arrow)"/>
+
+  <!-- Right Column: Presentation & Dashboard (Streamlit / Web) -->
+  <g transform="translate(710, 85)">
+    <rect width="260" height="400" rx="12" fill="url(#sw-card)" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="130" y="28" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="13" font-weight="700">PRESENTATION LAYER</text>
+    <text x="130" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Streamlit Web Application</text>
+
+    <rect x="15" y="58" width="230" height="60" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="25" y="78" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Hydrological Gauges</text>
+    <text x="25" y="93" fill="#fb7185" font-family="sans-serif" font-size="9.5">Rainfall Intensity (mm/hr),</text>
+    <text x="25" y="106" fill="#fb7185" font-family="sans-serif" font-size="9.5">Accumulated Depth, Soil VWC %</text>
+
+    <rect x="15" y="128" width="230" height="65" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="25" y="148" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Predictive Risk UI</text>
+    <text x="25" y="163" fill="#fb7185" font-family="sans-serif" font-size="9.5">Live Probability Gauge [0.0 - 1.0]</text>
+    <text x="25" y="176" fill="#fb7185" font-family="sans-serif" font-size="9.5">4-Tier Risk State Badge</text>
+    <text x="25" y="188" fill="#fb7185" font-family="sans-serif" font-size="9.5">Lead-Time Countdown Clock</text>
+
+    <rect x="15" y="203" width="230" height="65" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="25" y="223" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Time-Series Visualizer</text>
+    <text x="25" y="238" fill="#fb7185" font-family="sans-serif" font-size="9.5">Plotly Interactive Dual-Axis Charts,</text>
+    <text x="25" y="251" fill="#fb7185" font-family="sans-serif" font-size="9.5">Threshold Reference Lines,</text>
+    <text x="25" y="263" fill="#fb7185" font-family="sans-serif" font-size="9.5">Historical Event Playback</text>
+
+    <rect x="15" y="278" width="230" height="52" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
+    <text x="25" y="298" fill="#fecdd3" font-family="sans-serif" font-size="11" font-weight="600">Hardware Health Monitor</text>
+    <text x="25" y="313" fill="#fb7185" font-family="sans-serif" font-size="9.5">Wi-Fi RSSI (dBm), Battery Rail (V),</text>
+    <text x="25" y="325" fill="#fb7185" font-family="sans-serif" font-size="9.5">Sensor Fault Diagnostics</text>
+
+    <rect x="15" y="340" width="230" height="46" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="358" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" font-weight="600">Alert Dispatcher</text>
+    <text x="25" y="373" fill="#94a3b8" font-family="sans-serif" font-size="9">Webhook / SMS / Audio Dispatch</text>
+  </g>
+</svg>
