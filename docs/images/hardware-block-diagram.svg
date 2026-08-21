@@ -35,7 +35,7 @@
     EWS-001: DETAILED HARDWARE INTERCONNECT &amp; PINOUT DIAGRAM
   </text>
   <text x="500" y="58" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
-    Signal Conditioning, Voltage Level Shifting, Sensor Peripherals, &amp; Actuators
+    HC-SR04 Dual Transducers, Voltage Level Shifting, Capacitive Soil Sensor, &amp; OLED
   </text>
 
   <!-- Central MCU: ESP32-WROOM-32D -->
@@ -96,25 +96,25 @@
     <text x="130" y="376" text-anchor="middle" fill="#a5b4fc" font-family="sans-serif" font-size="9.5">MQTT Publisher (QoS 1)</text>
   </g>
 
-  <!-- Left Side Sensor 1: JSN-SR04T Rain Gauge -->
+  <!-- Left Side Sensor 1: HC-SR04 Rain Catchment Sensor -->
   <g transform="translate(30, 95)">
     <rect width="260" height="110" rx="10" fill="url(#sensor-grad)" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="16" y="26" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">JSN-SR04T Ultrasonic (Rain)</text>
-    <text x="16" y="42" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Waterproof Probe over Catchment Vessel</text>
+    <text x="16" y="26" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">HC-SR04 Ultrasonic (Rain)</text>
+    <text x="16" y="42" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Dual Transducer (2-400cm, 15° cone)</text>
     <rect x="16" y="52" width="228" height="46" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-    <text x="24" y="68" fill="#e2e8f0" font-family="monospace" font-size="9.5">VCC: 5.0V | GND</text>
-    <text x="24" y="82" fill="#e2e8f0" font-family="monospace" font-size="9.5">TRIG: 3.3V Logic &lt;-- GPIO 5</text>
-    <text x="24" y="93" fill="#f59e0b" font-family="monospace" font-size="8.5">ECHO: 5.0V --&gt; [1k/2k Div] --&gt; GPIO 18</text>
+    <text x="24" y="68" fill="#e2e8f0" font-family="monospace" font-size="9.5">Pin 1: VCC (5.0V) | Pin 4: GND</text>
+    <text x="24" y="82" fill="#e2e8f0" font-family="monospace" font-size="9.5">Pin 2: TRIG (3.3V) &lt;-- GPIO 5</text>
+    <text x="24" y="93" fill="#f59e0b" font-family="monospace" font-size="8.5">Pin 3: ECHO (5V) -&gt; [1k/2k Div] -&gt; GPIO 18</text>
   </g>
 
   <!-- Signal connection Sensor 1 -> MCU -->
   <line x1="290" y1="110" x2="370" y2="110" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
   <line x1="290" y1="145" x2="370" y2="145" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
 
-  <!-- Left Side Sensor 2: JSN-SR04T Channel Level -->
+  <!-- Left Side Sensor 2: HC-SR04 Channel Level -->
   <g transform="translate(30, 220)">
     <rect width="260" height="95" rx="10" fill="url(#sensor-grad)" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="16" y="24" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">JSN-SR04T Ultrasonic (Channel)</text>
+    <text x="16" y="24" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">HC-SR04 Ultrasonic (Channel)</text>
     <text x="16" y="40" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Drainage Channel Level &amp; Rate-of-Rise</text>
     <rect x="16" y="48" width="228" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
     <text x="24" y="64" fill="#e2e8f0" font-family="monospace" font-size="9.5">TRIG: GPIO 17 | ECHO: GPIO 16</text>
@@ -149,14 +149,14 @@
   <line x1="290" y1="475" x2="370" y2="475" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
 
   <!-- Right Side Actuators / Displays -->
-  <!-- Display -->
+  <!-- Display: SSD1306 OLED -->
   <g transform="translate(710, 95)">
     <rect width="260" height="95" rx="10" fill="url(#sensor-grad)" stroke="#8b5cf6" stroke-width="1.5"/>
     <text x="16" y="24" fill="#a78bfa" font-family="sans-serif" font-size="12" font-weight="700">0.96" I2C OLED (SSD1306)</text>
-    <text x="16" y="40" fill="#94a3b8" font-family="sans-serif" font-size="9.5">128x64 Local Live Status Display</text>
+    <text x="16" y="40" fill="#94a3b8" font-family="sans-serif" font-size="9.5">128x64 Live Telemetry &amp; Level Display</text>
     <rect x="16" y="48" width="228" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
     <text x="24" y="64" fill="#e2e8f0" font-family="monospace" font-size="9.5">SDA: GPIO 21 | SCL: GPIO 22</text>
-    <text x="24" y="77" fill="#a78bfa" font-family="monospace" font-size="8.5">I2C Address: 0x3C (3.3V Logic)</text>
+    <text x="24" y="77" fill="#a78bfa" font-family="monospace" font-size="8.5">VCC: 3.3V | Address: 0x3C</text>
   </g>
   <line x1="630" y1="120" x2="710" y2="120" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
 
@@ -186,7 +186,7 @@
   <g transform="translate(200, 535)">
     <rect width="600" height="80" rx="10" fill="url(#pwr-grad)" stroke="#d97706" stroke-width="1.5"/>
     <text x="300" y="28" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="13" font-weight="700">POWER REGULATION SUBSYSTEM</text>
-    <text x="300" y="48" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.5">External 5.0V / 2.0A DC Input --&gt; 5V Rail (Ultrasonic &amp; Buzzer)</text>
-    <text x="300" y="66" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.5">AMS1117-3.3 LDO --&gt; 3.3V Rail (ESP32 SoC, Capacitive Soil Probe, DHT22, OLED)</text>
+    <text x="300" y="48" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.5">External 5.0V / 2.0A DC Input --&gt; 5V Rail (HC-SR04 &amp; Buzzer)</text>
+    <text x="300" y="66" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.5">AMS1117-3.3 LDO --&gt; 3.3V Rail (ESP32 SoC, Soil Probe, DHT22, SSD1306 OLED)</text>
   </g>
 </svg>

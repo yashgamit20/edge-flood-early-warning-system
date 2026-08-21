@@ -3,6 +3,8 @@
 > **A solid-state IoT sensing, edge computing, and time-series machine learning platform that forecasts flash-flood risk states with 15–25 minute lead times.**
 
 [![Platform: ESP32](https://img.shields.io/badge/Platform-ESP32--WROOM--32D-blue?logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![Sensor: HC-SR04](https://img.shields.io/badge/Sensor-HC--SR04%20Ultrasonic-00b4d8)](https://www.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
+[![Display: SSD1306](https://img.shields.io/badge/Display-SSD1306%20OLED%200.96%22-8338ec)](https://www.adafruit.com/product/326)
 [![Firmware: C++ / FreeRTOS](https://img.shields.io/badge/Firmware-C%2B%2B%20%2F%20FreeRTOS-00599C?logo=c%2B%2B&logoColor=white)](https://www.freertos.org/)
 [![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%2F%20Python%203.11-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![ML: XGBoost](https://img.shields.io/badge/ML%20Engine-XGBoost%20%2F%20Scikit--Learn-FF6600?logo=scikit-learn&logoColor=white)](https://xgboost.readthedocs.io/)
@@ -22,23 +24,23 @@ Flash floods develop rapidly within small drainage basins following intense loca
 [ Catchment Sensors ] ──(1 Hz Burst)──> [ ESP32 Edge MCU ] ──(MQTT QoS 1)──> [ FastAPI Backend ] ──> [ XGBoost AI Engine ] ──> [ Early Warning UI ]
 ```
 
-* **Core Hydrological Innovation:** Replaces fragile, clog-prone mechanical tipping-bucket rain gauges with a solid-state **JSN-SR04T waterproof ultrasonic transducer** mounted above a calibrated catchment vessel, deriving continuous sub-millimeter rainfall depth ($\text{mm}$) and intensity ($\text{mm/hr}$) from temperature-compensated acoustic time-of-flight measurements.
-* **Multi-Modal Predictive Sensing:** Integrates precipitation forcing (rain depth/rate), catchment antecedent state (capacitive soil permittivity / VWC %), drainage channel response (open-stream ultrasonic stage), and atmospheric context (temperature, humidity, barometric pressure).
+* **Core Hydrological Innovation:** Replaces fragile, clog-prone mechanical tipping-bucket rain gauges with a solid-state **HC-SR04 ultrasonic sensor** mounted above a calibrated catchment vessel, deriving continuous sub-millimeter rainfall depth ($\text{mm}$) and intensity ($\text{mm/hr}$) from temperature-compensated acoustic time-of-flight measurements.
+* **Multi-Modal Predictive Sensing:** Integrates precipitation forcing (rain depth/rate via HC-SR04), catchment antecedent state (capacitive soil permittivity / VWC %), drainage channel response (open-stream ultrasonic stage), and atmospheric context (temperature, humidity, barometric pressure).
 * **Causal Machine Learning:** An **XGBoost classification model** evaluates rolling time-series features across past observation windows $[t-30\text{m} : t]$ to predict threshold exceedance probability $\mathcal{P}(\text{Level}_{t+30\text{m}} \ge \text{Stage}_{\text{danger}})$, providing quantified risk levels and actionable lead time.
-* **Fail-Safe Edge Autonomy:** The ESP32 node executes onboard median filtering, rate-of-rise threshold sanity checks, ring-buffer offline persistence, and local audible/visual emergency alerts independent of cloud/broker connectivity.
+* **Fail-Safe Edge Autonomy:** The ESP32 node executes onboard median filtering, rate-of-rise threshold sanity checks, ring-buffer offline persistence, local OLED status rendering (SSD1306), and audible/visual emergency alerts independent of cloud/broker connectivity.
 
 ---
 
 ## 2. Key Features
 
-* **Solid-State Ultrasonic Rainfall Derivation:** Continuous, non-contact measurement of water volume accumulation in a funnel catchment cylinder, eliminating mechanical jamming, pivot friction, and tropical storm spillage.
+* **Solid-State HC-SR04 Ultrasonic Rainfall Derivation:** Continuous, non-contact measurement of water volume accumulation in a catchment container ($2\text{ cm to } 400\text{ cm}$ range, $2\text{ cm}$ blind zone), eliminating mechanical jamming, pivot friction, and storm spillage.
 * **Acoustic Temperature Compensation:** Real-time acoustic gas-law velocity adjustment ($c = 331.3 + 0.606 \cdot T$) eliminates thermal ranging drift ($>7\%$ across seasonal shifts).
 * **Antecedent Catchment Wetness Monitoring:** High-frequency ($1.5\text{ MHz}$) capacitive soil moisture sensing provides corrosion-free ground saturation tracking to determine immediate runoff potential.
 * **Deterministic Edge Signal Processing:** 9-tap running median filtering and exponential moving average (EMA) smoothing suppress water surface ripples, splashes, and multipath acoustic artifacts.
+* **Local Real-Time Visual Display:** Compact **$0.96\text{''}$ SSD1306 I2C OLED** displays live water height, rainfall intensity, Wi-Fi status, and warning states directly at the field node.
 * **Resilient IoT Telemetry Pipeline:** Structured JSON payloads transmitted over Wi-Fi via MQTT (QoS 1) with automatic broker reconnection and SPIFFS flash fallback storage (up to 2,000 packets).
 * **Causal Machine Learning Risk Forecasting:** XGBoost classifier achieves **$0.91$ F1-score and $15\text{–}25\text{ minutes}$ mean lead time**, significantly outperforming reactive rule-based alarms ($3.2\text{ min}$ lead time).
-* **Fault-Aware Safety Architecture:** Automatic detection of stuck sensors ($\sigma^2 < 0.001$), out-of-range readings, and telemetry packet gaps with graceful fallback to degraded-mode sub-models.
-* **Dual Alerting Mechanism:** High-priority cloud dashboard with interactive Plotly telemetry charts alongside local edge actuators ($85\text{ dB}$ piezo siren, SSD1306 OLED, and tricolor strobe LEDs).
+* **Fault-Aware Safety Architecture:** Automatic detection of stuck sensors ($\sigma^2 < 0.001$), out-of-range readings ($<2\text{ cm}$ or $>400\text{ cm}$), and telemetry packet gaps with graceful fallback to degraded-mode sub-models.
 
 ---
 
@@ -55,7 +57,7 @@ graph LR
     end
 
     subgraph Edge["2. Edge Sensor Node (ESP32)"]
-        JSN[JSN-SR04T Ultrasonic]
+        HC[HC-SR04 Ultrasonic Sensor]
         Cap[Capacitive Soil Probe]
         DHT[DHT22 / BME280]
         DSP[Signal DSP & Temp Calibration]
@@ -76,19 +78,20 @@ graph LR
 
     subgraph UI["5. User Presentation"]
         Dash[Streamlit Dashboard]
-        Actuators[Edge Siren & OLED]
+        OLED[SSD1306 0.96" OLED]
+        Siren[Piezo Buzzer & LEDs]
     end
 
-    Rain --> JSN
+    Rain --> HC
     Soil --> Cap
-    Stream --> JSN
-    JSN & Cap & DHT --> DSP
+    Stream --> HC
+    HC & Cap & DHT --> DSP
     DSP --> FailSafe
     DSP -- "MQTT (Wi-Fi)" --> MQTT
     MQTT --> API --> DB
     DB --> Features --> XGB --> Risk
     Risk --> Dash
-    FailSafe --> Actuators
+    FailSafe --> OLED & Siren
 
     classDef blue fill:#0f172a,stroke:#0284c7,stroke-width:1.5px,color:#e0f2fe;
     classDef green fill:#064e3b,stroke:#059669,stroke-width:1.5px,color:#d1fae5;
@@ -108,11 +111,11 @@ graph LR
 
 The system operates across a decoupled, five-tier engineering architecture:
 
-1. **Physical Sensing Layer:** Solid-state waterproof transducers and capacitive probes measure environmental forcing and state variables without mechanical wear or electrolytic corrosion.
-2. **Embedded Edge Processing Layer (ESP32):** FreeRTOS tasks execute deterministic $1\text{ Hz}$ burst sampling, median filtering, temperature compensation, physical depth/intensity conversions, and sanity checks.
+1. **Physical Sensing Layer:** Dual-transducer HC-SR04 ultrasonic modules and capacitive probes measure environmental forcing and state variables without mechanical wear or electrolytic corrosion.
+2. **Embedded Edge Processing Layer (ESP32):** FreeRTOS tasks execute deterministic $1\text{ Hz}$ burst sampling, median filtering, temperature compensation, physical depth/intensity conversions, SSD1306 OLED rendering, and sanity checks.
 3. **Telemetry & Communication Layer:** Wi-Fi ($802.11\text{ b/g/n}$) transmits structured JSON messages to an MQTT broker under QoS 1, supported by SPIFFS flash ring buffering during network outages.
 4. **Ingestion, Feature Engineering & ML Layer:** FastAPI microservices validate incoming payloads, store time-series records, extract causal features (rolling accumulation sums, rates-of-rise, and soil interaction terms), and execute XGBoost risk inference for a $30\text{-minute}$ forecast horizon.
-5. **Warning & Presentation Layer:** A real-time Streamlit dashboard visualizes live hydrological gauges, risk probability dials, dynamic lead-time clocks, and feature importance (SHAP), while local GPIO drivers trigger edge sirens and status LEDs.
+5. **Warning & Presentation Layer:** A real-time Streamlit dashboard visualizes live hydrological gauges, risk probability dials, dynamic lead-time clocks, and feature importance (SHAP), while local GPIO drivers trigger edge sirens, OLED telemetry screens, and status LEDs.
 
 ---
 
@@ -124,11 +127,11 @@ The system operates across a decoupled, five-tier engineering architecture:
 
 | Subsystem / Module | Module Pin | ESP32 GPIO | Logic Level | Electrical Conditioning / Interface Details |
 | :--- | :--- | :--- | :--- | :--- |
-| **JSN-SR04T (Rainfall)** | `TRIG` | `GPIO 5` | $3.3\text{ V}$ Out | Direct GPIO output ($10\,\mu\text{s}$ trigger pulse). |
-| | `ECHO` | `GPIO 18` | $5.0\text{ V} \rightarrow 3.3\text{ V}$ | **Resistive Voltage Divider:** $1.0\text{ k}\Omega$ series, $2.0\text{ k}\Omega$ shunt to GND ($V_{\text{out}} = 3.33\text{ V}$). |
-| | `VCC / GND` | `5V / GND` | $5.0\text{ V DC}$ | Powered from $5\text{V}$ rail; $100\,\mu\text{F}$ bypass capacitor installed. |
-| **JSN-SR04T (Channel)** | `TRIG` | `GPIO 17` | $3.3\text{ V}$ Out | Direct GPIO output ($10\,\mu\text{s}$ trigger pulse). |
-| | `ECHO` | `GPIO 16` | $5.0\text{ V} \rightarrow 3.3\text{ V}$ | **Resistive Voltage Divider:** $1.0\text{ k}\Omega$ series, $2.0\text{ k}\Omega$ shunt to GND. |
+| **HC-SR04 (Rainfall)** | `VCC` | `5V Rail` | $5.0\text{ V DC}$ | Powered directly from $5.0\text{V}$ rail ($15\text{ mA}$ working current). |
+| | `TRIG` | `GPIO 5` | $3.3\text{ V}$ Out | Direct GPIO output ($10\,\mu\text{s}$ TTL high trigger pulse). |
+| | `ECHO` | `GPIO 18` | $5.0\text{ V} \rightarrow 3.3\text{ V}$ | **Resistive Voltage Divider:** $1.0\text{ k}\Omega$ series, $2.0\text{ k}\Omega$ shunt to GND ($V_{\text{out}} = 3.33\text{ V}$ max). |
+| | `GND` | `GND Rail` | Ground | Common system ground. |
+| **HC-SR04 (Channel)** | `TRIG / ECHO` | `GPIO 17 / 16` | $3.3\text{V} / 5\text{V}$ | Secondary HC-SR04 unit tracking drainage channel water level. |
 | **Capacitive Soil Probe v1.2**| `AOUT` | `GPIO 34` | $0.0\text{–}3.0\text{ V}$ Analog | Connected to `ADC1_CH6` (immune to Wi-Fi RF contention). |
 | | `VCC / GND` | `3.3V / GND`| $3.3\text{ V DC}$ | Powered from regulated $3.3\text{ V}$ rail for ADC reference stability. |
 | **DHT22 Sensor** | `DATA` | `GPIO 4` | $3.3\text{ V}$ 1-Wire | $4.7\text{ k}\Omega$ external pull-up resistor to $3.3\text{ V}$ rail. |
@@ -138,17 +141,18 @@ The system operates across a decoupled, five-tier engineering architecture:
 
 ---
 
-## 6. Ultrasonic Rainfall Measurement Mechanism
+## 6. HC-SR04 Ultrasonic Rainfall Measurement Mechanism
 
 ![Ultrasonic Rainfall Measurement](docs/images/ultrasonic-rainfall-measurement.svg)
 
 ### 6.1 Principle of Indirect Acoustic Catchment Measurement
 An ultrasonic sensor cannot measure falling raindrops in free air because droplet acoustic cross-sections are too small to reflect a coherent echo. Instead, the sensor is deployed in an **Acoustic Level Accumulation Catchment Assembly**:
 
-1. A catchment funnel with an inlet diameter $D_{\text{funnel}} = 200\text{ mm}$ directs rain into a vertical cylindrical reservoir with an internal diameter $D_{\text{cylinder}} = 100\text{ mm}$.
-2. The waterproof transducer is mounted at the top of a standoff collar at a known datum height $H_{\text{ref}} = 500\text{ mm}$ above the container base.
-3. The transducer emits a $40\text{ kHz}$ acoustic pulse downward toward the water surface. As rain accumulates, water level $h_t$ rises, causing the measured distance $D_t$ to decrease.
-4. The edge controller computes the distance, compensates for ambient temperature, calculates water height, applies the geometric funnel amplification factor, and computes incremental rainfall depth ($\text{mm}$) and intensity ($\text{mm/hr}$).
+1. A collection container / vessel with an aperture diameter $D_{\text{funnel}} = 200\text{ mm}$ directs rain into a cylindrical reservoir with an internal diameter $D_{\text{cylinder}} = 100\text{ mm}$.
+2. The **HC-SR04 dual-transducer sensor** is securely mounted at the top rim at a known reference datum height $H_{\text{ref}} = 300\text{ mm}$ above the container base.
+3. The transmitter barrel (T) emits an 8-cycle $40\text{ kHz}$ ultrasonic burst downward upon receiving a $10\,\mu\text{s}$ trigger pulse. The receiver barrel (R) listens for the acoustic echo reflected from the water surface.
+4. As rain accumulates, water level $h_t$ rises, causing the measured distance $D_t$ to decrease.
+5. The edge controller computes the distance, compensates for ambient temperature, calculates water height, applies the geometric funnel amplification factor, and computes incremental rainfall depth ($\text{mm}$) and intensity ($\text{mm/hr}$).
 
 ### 6.2 Mathematical Model & Derivations
 
@@ -160,10 +164,10 @@ An ultrasonic sensor cannot measure falling raindrops in free air because drople
                         +--------+    +--------+
                                  |    |
                    +-------------+----+-------------+
-                   |     JSN-SR04T Transducer       |  Reference Datum: H_ref
+                   |   HC-SR04 [ T ]  [ R ] Module  |  Reference Datum: H_ref
                    +--------------+-----------------+
                                   |
-                                  | Measured Distance: D_t
+                                  | Measured Distance: D_t (2cm to 400cm)
                                   v
                    - - - - - - - - - - - - - - - - - - Water Surface Line
                    |                                 |
@@ -187,7 +191,7 @@ $$K_{\text{amp}} = \frac{A_{\text{funnel}}}{A_{\text{cylinder}}} = \left(\frac{D
 
 #### 4. Equivalent Rainfall Depth ($R_{\text{depth}}$)
 $$R_{\text{depth}}(t) = \frac{V_t}{A_{\text{funnel}}} = \frac{A_{\text{cylinder}} \times h_t}{A_{\text{funnel}}} = \frac{h_t}{K_{\text{amp}}} = \frac{H_{\text{ref}} - D_t}{K_{\text{amp}}} \quad [\text{mm}]$$
-*Physical Insight:* With $K_{\text{amp}} = 4.0$, a $1.0\text{ mm}$ rainfall event causes a $4.0\text{ mm}$ physical rise in container water level, effectively quadrupling the sensor's measurement resolution.
+*Physical Insight:* With $K_{\text{amp}} = 4.0$, a $1.0\text{ mm}$ rainfall event causes a $4.0\text{ mm}$ physical rise in container water level, effectively quadrupling the measurement resolution.
 
 #### 5. Dynamic Rainfall Intensity ($I_{\text{rain}}$)
 Over a discrete sampling interval $\Delta t = t_2 - t_1$ (in seconds):
@@ -200,7 +204,7 @@ $$I_{\text{rain}}(t) = \left(\frac{\Delta R}{\Delta t}\right) \times 3600 = \fra
 
 | Sensor Type | Measurement Principle | Key Advantages | Critical Limitations | Project Suitability & Verdict |
 | :--- | :--- | :--- | :--- | :--- |
-| **Selected: JSN-SR04T Ultrasonic Level Catchment** | Non-contact $40\text{ kHz}$ acoustic time-of-flight to water surface in calibrated vessel. | • Completely solid-state (zero moving parts).<br>• Sub-millimeter continuous tracking.<br>• Sealed waterproof transducer.<br>• Dual utility (rain & channel). | • $20\text{ cm}$ blind zone requires standoff collar.<br>• Temperature compensation needed. | **Optimal (Selected):** Maximum field reliability, high temporal resolution, and zero mechanical wear. |
+| **Selected: HC-SR04 Ultrasonic Level Catchment** | Non-contact $40\text{ kHz}$ acoustic time-of-flight to water surface via dual TX/RX transducers. | • Completely solid-state (zero moving parts).<br>• Sub-millimeter continuous tracking.<br>• Ultra-low $2\text{ cm}$ blind zone.<br>• Dual utility (rain & channel).<br>• Low cost ($<\$2.00$). | • Open transducers require sheltering in harsh storms.<br>• Temperature compensation needed. | **Optimal (Selected):** Maximum field reliability, compact $2\text{ cm}$ mounting clearance, and high temporal resolution. |
 | **Tipping-Bucket Rain Gauge** | Mechanical seesaw bucket tipping every $0.2\text{ mm}$ rain volume triggering a reed switch. | • Standard meteorological format.<br>• Low processing overhead.<br>• Zero standby current. | • High failure rate from pivot wear.<br>• Easily clogged by leaves and debris.<br>• Water spills during heavy cloudbursts.<br>• Coarse $0.2\text{ mm}$ step pulses. | **Rejected:** High maintenance burden and inability to provide continuous rate-of-rise slopes. |
 | **Optical / Infrared Rain Sensor** | Infrared beam refraction modulation through water droplets across an optical lens. | • Instantaneous response to first drop.<br>• Compact solid-state housing. | • Highly non-linear calibration.<br>• Qualitative rather than precise volumetric depth.<br>• Affected by dirt, algae, and sunlight. | **Rejected:** Cannot provide precise cumulative millimeter rainfall depth for hydrologic models. |
 | **Submersible Hydrostatic Pressure Sensor** | Piezoresistive diaphragm measuring hydrostatic bottom head pressure ($P = \rho g h$). | • Immune to surface ripples and splashing.<br>• Zero acoustic blind zone. | • High unit cost (\$50–\$150).<br>• Continuous submersion risks bio-fouling.<br>• Diaphragm thermal zero-drift. | **Rejected:** Excessive cost and interface complexity for an 8-week rapid prototype. |
@@ -213,10 +217,10 @@ $$I_{\text{rain}}(t) = \left(\frac{\Delta R}{\Delta t}\right) \times 3600 = \fra
 | Component | Purpose in Project | Key Technical Specification | Interface Protocol | Why Selected |
 | :--- | :--- | :--- | :--- | :--- |
 | **ESP32-WROOM-32D** | Central edge processing & telemetry controller. | Dual Xtensa LX6 @ $240\text{ MHz}$, $520\text{ KB}$ SRAM, $4\text{ MB}$ Flash, $802.11\text{ b/g/n}$ Wi-Fi. | GPIO, ADC, I2C, SPI, UART | Combines high-speed dual-core processing with integrated Wi-Fi at ultra-low cost. |
-| **JSN-SR04T Transducer (x2)** | 1. Rainfall catchment volume.<br>2. Drainage channel stage. | $40\text{ kHz}$ acoustic pulse, $20\text{–}450\text{ cm}$ range, $1\text{ mm}$ resolution, $5.0\text{ V DC}$. | GPIO Trig ($3.3\text{V}$) / Echo ($5.0\text{V} \rightarrow 3.3\text{V}$) | Sealed waterproof outdoor-rated probe eliminates corrosion and droplet shorting. |
+| **HC-SR04 Ultrasonic (x2)** | 1. Rainfall catchment volume.<br>2. Drainage channel stage. | $40\text{ kHz}$ dual transducer, $2\text{–}400\text{ cm}$ range, $2\text{ cm}$ blind zone, $0.3\text{ cm}$ resolution, $5.0\text{ V DC}$. | GPIO Trig ($3.3\text{V}$) / Echo ($5.0\text{V} \rightarrow 3.3\text{V}$) | Proven, widely accessible acoustic ranging with minimal blind zone ($2\text{ cm}$). |
 | **Capacitive Soil Probe v1.2**| Catchment ground antecedent saturation (VWC %). | $1.5\text{ MHz}$ TLC555 timer circuit, $0.0\text{–}3.0\text{ V DC}$ analog output, $3.3\text{ V}$ supply. | Single-Ended Analog (`GPIO34`) | High-frequency capacitive coupling avoids DC electrolytic corrosion entirely. |
 | **DHT22 (AM2302) Module** | Speed-of-sound temp scaling & storm context. | $-40\text{ to }+80^\circ\text{C}$ ($\pm 0.5^\circ\text{C}$), $0\text{–}100\%\,\text{RH}$ ($\pm 2\%$). | Custom 1-Wire Digital (`GPIO4`) | Calibrated digital output ensuring accurate acoustic ranging compensation. |
-| **SSD1306 OLED (0.96")** | Local node real-time telemetry & warning display. | $128\times 64$ monochrome pixels, $3.3\text{ V}$ operating voltage. | I2C (`GPIO21/22`, $400\text{ kHz}$) | Low power consumption, sharp sunlight readability, compact footprint. |
+| **SSD1306 OLED (0.96")** | Local node real-time telemetry & warning display. | $128\times 64$ monochrome pixels, $3.3\text{ V}$ operating voltage. | I2C (`GPIO21/22`, $400\text{ kHz}$) | Low power consumption, sharp contrast, compact footprint on prototype breadboard. |
 | **Active Piezo Siren & LEDs** | Autonomous fail-safe acoustic and optical alarms. | $85\text{ dB}$ at $10\text{ cm}$, $5\text{ V}$ active piezo + $5\text{ mm}$ Diffused Tricolor LEDs. | GPIO with 2N2222 NPN Driver | Instantaneous local life-safety alarm independent of cloud connectivity. |
 | **Power Supply Subsystem** | System power conditioning & voltage rails. | $5.0\text{ V} / 2.0\text{ A}$ DC input with AMS1117-3.3 LDO and $100\,\mu\text{F}$ bypass caps. | $5.0\text{ V}$ and $3.3\text{ V}$ Power Rails | Prevents brownout resets during simultaneous Wi-Fi TX bursts and ultrasonic firing. |
 
@@ -228,17 +232,19 @@ $$I_{\text{rain}}(t) = \left(\frac{\Delta R}{\Delta t}\right) \times 3600 = \fra
 sequenceDiagram
     autonumber
     participant Env as Environment
-    participant Sensors as Transducers (JSN / Soil / DHT)
+    participant Sensors as HC-SR04 / Soil / DHT
     participant MCU as ESP32 Edge Controller
+    participant OLED as SSD1306 OLED (0.96")
     participant Broker as MQTT Broker / FastAPI
     participant AI as XGBoost ML Engine
-    participant UI as Dashboard & Siren
+    participant UI as Streamlit Dashboard
 
-    Env->>Sensors: Rain enters funnel; soil absorbs moisture
+    Env->>Sensors: Rain enters catchment vessel; soil absorbs water
     loop Every 5 Seconds (1 Hz Burst Sampling)
-        Sensors->>MCU: Echo pulse ToF, V_analog, Temp/RH
+        Sensors->>MCU: Echo pulse ToF (μs), V_analog, Temp/RH
         MCU->>MCU: c(T) calculation -> 9-tap Median Filter -> EMA Smoothing
         MCU->>MCU: Compute Water Height (h_t), Rain Depth (mm), Intensity (mm/hr)
+        MCU->>OLED: Refresh 128x64 GUI: Height, Intensity, VWC, Status
         MCU->>MCU: Run Range/Stuck Anomaly Checks & Rate-of-Rise Logic
     end
     alt Wi-Fi Connected
@@ -248,7 +254,8 @@ sequenceDiagram
         AI->>UI: Update Risk Dial, Lead Clock, Gauges & Warning FSM
     else Network Lost (Offline Fallback)
         MCU->>MCU: Buffer Telemetry to SPIFFS Ring Buffer
-        MCU->>UI: Trigger Autonomous Local Siren & Red LED if RoR >= 2.5 cm/min
+        MCU->>OLED: Display OFFLINE WARNING MODE
+        MCU->>MCU: Trigger Local Siren & Red LED if RoR >= 2.5 cm/min
     end
 ```
 
@@ -271,7 +278,7 @@ To prevent **temporal data leakage**, feature vectors $X_t$ at timestamp $t$ are
 # Causal Feature Extraction Pipeline (Strictly Past Window)
 def extract_causal_features(df_window):
     features = {
-        # 1. Precipitation Forcing Features
+        # 1. Precipitation Forcing Features (HC-SR04 Derivation)
         "rain_accum_5m": df_window["rain_depth_mm"].iloc[-1] - df_window["rain_depth_mm"].iloc[-5],
         "rain_accum_15m": df_window["rain_depth_mm"].iloc[-1] - df_window["rain_depth_mm"].iloc[-15],
         "rain_accum_30m": df_window["rain_depth_mm"].iloc[-1] - df_window["rain_depth_mm"].iloc[-30],
@@ -311,8 +318,9 @@ def extract_causal_features(df_window):
 | :--- | :--- | :--- |
 | **Microcontroller Hardware** | ESP32-WROOM-32D | Dual-Core Xtensa LX6 @ $240\text{ MHz}$, $520\text{ KB}$ SRAM, $4\text{ MB}$ SPI Flash |
 | **Firmware Framework** | C++17 / FreeRTOS | PlatformIO / ESP-IDF with deterministic hardware timer interrupts |
-| **Sensing Subsystem** | Waterproof Transducers & Probes | JSN-SR04T Ultrasonic (x2), Capacitive Soil v1.2, DHT22 Temp/RH |
-| **Telemetry Protocol** | MQTT v3.1.1 (QoS 1) | Eclipse Mosquitto Broker with TLS support & JSON payloads |
+| **Sensing Subsystem** | Dual Transducers & Probes | HC-SR04 Ultrasonic (x2), Capacitive Soil v1.2, DHT22 Temp/RH |
+| **Local Visual UI** | SSD1306 I2C OLED | $0.96\text{''}$ Monochrome $128\times 64$ display (`Adafruit_SSD1306`) |
+| **Telemetry Protocol** | MQTT v3.1.1 (QoS 1) | Eclipse Mosquitto Broker with JSON payloads |
 | **Backend Framework** | Python 3.11 + FastAPI | Async REST API, WebSockets, Pydantic Schema Serialization |
 | **Database & Storage** | TimescaleDB / SQLite | Hypertables optimized for high-throughput time-series indexing |
 | **Machine Learning** | Scikit-Learn & XGBoost | Gradient-boosted decision trees with SHAP explainability |
@@ -337,9 +345,10 @@ edge-flood-early-warning/
 ├── firmware/
 │   ├── src/
 │   │   ├── main.cpp                  # FreeRTOS task orchestration
-│   │   ├── ultrasonic_filter.cpp     # Median filter & acoustic temp compensation
+│   │   ├── ultrasonic_filter.cpp     # HC-SR04 timing, median filter & temp scaling
 │   │   ├── rainfall_calculator.cpp   # Funnel amplification & intensity derivation
 │   │   ├── soil_sensor.cpp           # ADC oversampling & VWC calibration
+│   │   ├── oled_display.cpp          # SSD1306 128x64 GUI rendering
 │   │   ├── failsafe_fsm.cpp          # Autonomous local siren & LED alert logic
 │   │   └── telemetry_mqtt.cpp        # MQTT client & SPIFFS ring buffer fallback
 │   ├── include/
@@ -374,13 +383,13 @@ edge-flood-early-warning/
 
 ### 14.1 Hardware Requirements
 * 1x ESP32-WROOM-32D Development Board
-* 2x JSN-SR04T Waterproof Ultrasonic Sensors (with transducer cables)
+* 2x HC-SR04 Ultrasonic Sensors (4-pin header: VCC, TRIG, ECHO, GND)
+* 1x $0.96\text{''}$ SSD1306 I2C OLED Display ($128\times 64$)
 * 1x Capacitive Soil Moisture Sensor v1.2
 * 1x DHT22 (AM2302) Temperature & Humidity Sensor
 * 1x Active $5\text{V}$ Piezo Buzzer + 1x 2N2222 NPN Transistor + 1x 1N4148 Diode
-* 1x $0.96\text{''}$ SSD1306 I2C OLED Display
 * Resistors: $2\times 1.0\text{ k}\Omega$, $2\times 2.0\text{ k}\Omega$ (for echo dividers), $1\times 4.7\text{ k}\Omega$ (DHT22 pull-up), $3\times 330\,\Omega$ (LEDs)
-* 1x Rain Catchment Assembly ($D_{\text{funnel}} = 200\text{ mm}$, $D_{\text{cylinder}} = 100\text{ mm}$)
+* 1x Rain Catchment Container / Beaker ($D_{\text{funnel}} = 200\text{ mm}$, $D_{\text{cylinder}} = 100\text{ mm}$)
 * 1x $5.0\text{V} / 2.0\text{A}$ Regulated DC Power Supply
 
 ### 14.2 Software Prerequisites
@@ -390,12 +399,13 @@ edge-flood-early-warning/
 
 ### 14.3 Firmware Flashing
 1. Navigate to the `firmware/` directory.
-2. Edit `include/config.h` with your Wi-Fi credentials and MQTT broker IP:
+2. Edit `include/config.h` with your Wi-Fi credentials, MQTT broker IP, and datum height:
    ```cpp
    #define WIFI_SSID       "Your_WiFi_SSID"
    #define WIFI_PASSWORD   "Your_WiFi_Password"
    #define MQTT_BROKER_IP  "192.168.1.100"
    #define MQTT_PORT       1883
+   #define H_REFERENCE_MM  300.0f  // Distance from HC-SR04 face to empty container bottom
    ```
 3. Build and upload firmware to the ESP32 via PlatformIO:
    ```bash
@@ -440,10 +450,10 @@ edge-flood-early-warning/
 ```
 
 1. **Empty-Vessel Datum Distance Calibration:**
-   * Mount the JSN-SR04T sensor rigidly inside the standoff collar above the empty collection cylinder.
-   * Power the unit in dry air ($25^\circ\text{C}$) and record the median echo distance across 100 samples. Set this as `H_REFERENCE` in firmware ($H_{\text{ref}} = 500.0\text{ mm}$).
+   * Mount the HC-SR04 rigidly at the top rim of the empty collection container (ensure water cannot rise closer than $2\text{ cm}$ to the transducer face).
+   * Power the unit in dry air ($25^\circ\text{C}$) and record the median echo distance across 100 samples. Set this as `H_REFERENCE_MM` in firmware ($H_{\text{ref}} = 300.0\text{ mm}$).
 2. **Temperature Compensation Zero-Drift Check:**
-   * Place the sensor inside an environmental chamber or vary ambient temperature from $15^\circ\text{C}$ to $40^\circ\text{C}$.
+   * Vary ambient temperature from $15^\circ\text{C}$ to $35^\circ\text{C}$.
    * Verify that $D_{\text{compensated}} = \frac{(331.3 + 0.606 \cdot T) \cdot t_{\text{ToF}}}{2}$ maintains distance accuracy within $\pm 1.5\text{ mm}$ against fixed physical targets.
 3. **Funnel Volumetric Step Validation:**
    * Pour known increments of water ($100.0\text{ mL}$, equivalent to $12.73\text{ mm}$ physical container height) into the collection reservoir.
@@ -489,10 +499,10 @@ Achieved Lead Time Advantage: 14 Minutes Before Channel Stage Breach
 
 ## 17. Practical Limitations
 
-1. **Acoustic Transducer Blind Zone:** Objects closer than $20\text{ cm}$ to the JSN-SR04T face fall within the transducer ringing dead band, producing invalid readings. This mandates a minimum $25\text{ cm}$ mechanical standoff collar above maximum water level.
-2. **Standing Water Evaporation:** Over prolonged dry sunny periods, water in the open collection reservoir slowly evaporates, registering as a negative rate-of-change. Firmware filters ignore negative $\Delta h$ during dry spells.
-3. **Surface Ripples from Heavy Splashing:** High-velocity raindrops entering the reservoir cause surface ripples. A perforated internal PVC stilling well and 9-tap median filtering are required to damp acoustic scattering.
-4. **Single-Point Spatial Coverage:** A single prototype node observes local precipitation and channel response. It cannot forecast downstream surges caused by distant upstream cloudbursts without a distributed multi-node mesh network.
+1. **HC-SR04 Minimum Blind Zone ($2\text{ cm}$):** Objects closer than $2\text{ cm}$ produce overlapping pulse oscillations. The physical mounting must ensure water cannot rise within $2\text{ cm}$ of the transducer face.
+2. **Open Transducer Moisture Exposure:** Unlike sealed industrial probes, the standard open-mesh HC-SR04 transducers should be shielded from direct deluge with an inverted baffle or conformal spray for long-term deployments.
+3. **Standing Water Evaporation:** Over prolonged dry sunny periods, standing water in the collection vessel slowly evaporates. Firmware filters ignore negative $\Delta h$ during dry spells.
+4. **Surface Ripples from Inflow:** In-falling water splashes cause transient ripple noise. A 9-tap median filter and exponential moving average (EMA) damp acoustic scattering.
 
 ---
 
@@ -508,7 +518,7 @@ Achieved Lead Time Advantage: 14 Minutes Before Channel Stage Breach
 
 ## 19. Conclusion
 
-The **EWS-001** project delivers a resilient, high-precision, and cost-effective early warning system for flash-flood mitigation. By transitioning from vulnerable mechanical rain gauges to a solid-state, temperature-compensated **ultrasonic acoustic catchment assembly**, the system captures continuous sub-millimeter precipitation dynamics with zero moving parts. Fusing rainfall intensity with capacitive soil saturation and open-stream runoff slopes enables an XGBoost machine learning model to forecast dangerous stage exceedance with **$91\%$ F1-score and $15\text{–}25\text{ minutes}$ of actionable lead time**. The resulting platform provides an industrial-grade engineering blueprint for community-scale disaster resilience.
+The **EWS-001** project delivers a resilient, high-precision, and cost-effective early warning system for flash-flood mitigation. By utilizing an **HC-SR04 ultrasonic sensor** over a calibrated catchment vessel, the system captures continuous sub-millimeter precipitation dynamics with zero moving parts. Fusing rainfall intensity with capacitive soil saturation, stream stage, and local SSD1306 OLED monitoring enables an XGBoost machine learning model to forecast dangerous stage exceedance with **$91\%$ F1-score and $15\text{–}25\text{ minutes}$ of actionable lead time**. The resulting platform provides an industrial-grade engineering blueprint for community-scale disaster resilience.
 
 ---
 

@@ -28,10 +28,6 @@
       <stop offset="0%" stop-color="#f43f5e"/>
       <stop offset="100%" stop-color="#e11d48"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
     <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
     </marker>
@@ -45,7 +41,7 @@
     EWS-001: END-TO-END SYSTEM OVERVIEW
   </text>
   <text x="500" y="64" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
-    From Physical Catchment Sensing to Predictive Flash-Flood Early Warning
+    From HC-SR04 Ultrasonic Catchment Sensing to Predictive Flash-Flood Early Warning
   </text>
 
   <!-- Flow Line Connectors -->
@@ -62,7 +58,7 @@
     <path d="M72 26 L79 38 L65 38 Z M72 41 L72 49" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linejoin="round"/>
     <text x="72" y="75" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="700">1. ENVIRONMENT</text>
     <text x="72" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Catchment Basin</text>
-    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Funnel Rain Basin</text>
+    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Rainfall Catchment Vessel</text>
     <text x="72" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Surface Soil Matrix</text>
     <text x="72" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Drainage Channel</text>
   </g>
@@ -75,7 +71,7 @@
     <rect x="62" y="28" width="20" height="20" rx="3" fill="none" stroke="#34d399" stroke-width="2"/>
     <text x="72" y="75" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="700">2. SENSOR NODE</text>
     <text x="72" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">ESP32 Controller</text>
-    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">JSN-SR04T Rain Gauge</text>
+    <text x="72" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">HC-SR04 Ultrasonic (2-400cm)</text>
     <text x="72" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Capacitive Soil Probe</text>
     <text x="72" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">DHT22 Temp / RH</text>
     <text x="72" y="176" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="9" font-weight="600">1 Hz Burst Sampling</text>
@@ -121,9 +117,9 @@
     <circle cx="70" cy="38" r="20" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
     <path d="M70 28 L78 44 L62 44 Z M70 35 L70 39 M70 41 L70 42" stroke="#fb7185" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
     <text x="70" y="75" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="11" font-weight="700">5. EARLY WARNING</text>
-    <text x="70" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Dashboard &amp; Alerts</text>
+    <text x="70" y="98" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="600">Dashboard &amp; OLED</text>
     <text x="70" y="125" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Streamlit Web UI</text>
-    <text x="70" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Color-Coded FSM State</text>
+    <text x="70" y="142" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">SSD1306 0.96" OLED</text>
     <text x="70" y="159" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Lead-Time Clock</text>
     <text x="70" y="176" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="9" font-weight="600">15-25 min Lead Time</text>
   </g>
@@ -132,15 +128,15 @@
   <g transform="translate(100, 310)">
     <rect x="0" y="0" width="800" height="42" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
     <circle cx="80" cy="21" r="6" fill="#10b981"/>
-    <text x="95" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Solid-State Sensing</text>
+    <text x="95" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">HC-SR04 Dual Transducer</text>
     
-    <circle cx="270" cy="21" r="6" fill="#06b6d4"/>
-    <text x="285" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Continuous Depth Derivation</text>
+    <circle cx="280" cy="21" r="6" fill="#06b6d4"/>
+    <text x="295" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">2-400cm Continuous Level Derivation</text>
     
-    <circle cx="500" cy="21" r="6" fill="#f59e0b"/>
-    <text x="515" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Causal ML Forecasting</text>
+    <circle cx="530" cy="21" r="6" fill="#f59e0b"/>
+    <text x="545" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Causal ML Forecasting</text>
     
-    <circle cx="700" cy="21" r="6" fill="#f43f5e"/>
-    <text x="715" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Fail-Safe Edge Alerts</text>
+    <circle cx="710" cy="21" r="6" fill="#f43f5e"/>
+    <text x="725" y="25" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Fail-Safe Edge Alerts</text>
   </g>
 </svg>

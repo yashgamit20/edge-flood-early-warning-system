@@ -20,7 +20,7 @@
     EWS-001: END-TO-END DATA FLOW PIPELINE
   </text>
   <text x="500" y="58" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
-    Deterministic Ingestion, Quality Assurance Gating, Causal Feature Windows, &amp; Inference
+    HC-SR04 Ingestion, Quality Assurance Gating, Causal Feature Windows, &amp; Inference
   </text>
 
   <!-- Flow Boxes -->
@@ -28,10 +28,10 @@
   <g transform="translate(30, 90)">
     <rect width="150" height="340" rx="10" fill="url(#df-card)" stroke="#06b6d4" stroke-width="1.5"/>
     <text x="75" y="30" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">1. SENSING</text>
-    <text x="75" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Raw Transduction</text>
+    <text x="75" y="48" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">HC-SR04 &amp; Sensors</text>
     
     <rect x="12" y="65" width="126" height="50" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
-    <text x="75" y="86" text-anchor="middle" fill="#bae6fd" font-family="sans-serif" font-size="10" font-weight="600">Rain ToF (μs)</text>
+    <text x="75" y="86" text-anchor="middle" fill="#bae6fd" font-family="sans-serif" font-size="10" font-weight="600">HC-SR04 ToF (μs)</text>
     <text x="75" y="102" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9">Echo Pulse Width</text>
 
     <rect x="12" y="125" width="126" height="50" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
@@ -70,9 +70,9 @@
 
     <rect x="12" y="245" width="141" height="75" rx="6" fill="#451a03" stroke="#d97706" stroke-width="1"/>
     <text x="82" y="265" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="10" font-weight="600">Fault &amp; Buffer</text>
-    <text x="82" y="280" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">Range &amp; Spike Gating</text>
+    <text x="82" y="280" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">Blind Zone (&lt;2cm) Gate</text>
     <text x="82" y="295" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">SPIFFS Ring Buffer</text>
-    <text x="82" y="308" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">Local Siren / LED FSM</text>
+    <text x="82" y="308" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="8.5">Local OLED / Buzzer FSM</text>
   </g>
 
   <!-- Line 2 -> 3 -->
@@ -145,9 +145,9 @@
     <text x="62" y="208" text-anchor="middle" fill="#f43f5e" font-family="sans-serif" font-size="8.5">ORANGE / RED</text>
 
     <rect x="10" y="235" width="105" height="75" rx="6" fill="#4c0519" stroke="#e11d48" stroke-width="1"/>
-    <text x="62" y="258" text-anchor="middle" fill="#fecdd3" font-family="sans-serif" font-size="9.5" font-weight="600">Edge Siren</text>
-    <text x="62" y="274" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Piezo Buzzer</text>
-    <text x="62" y="288" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Strobe LEDs</text>
-    <text x="62" y="302" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">OLED Alert</text>
+    <text x="62" y="258" text-anchor="middle" fill="#fecdd3" font-family="sans-serif" font-size="9.5" font-weight="600">Local Output</text>
+    <text x="62" y="274" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">SSD1306 OLED</text>
+    <text x="62" y="288" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Piezo Buzzer</text>
+    <text x="62" y="302" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="8.5">Strobe LEDs</text>
   </g>
 </svg>

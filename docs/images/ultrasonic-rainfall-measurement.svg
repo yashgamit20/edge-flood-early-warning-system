@@ -37,10 +37,10 @@
 
   <!-- Title -->
   <text x="500" y="38" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" letter-spacing="0.5">
-    INDIRECT RAINFALL &amp; ACCUMULATION MEASUREMENT MECHANISM
+    HC-SR04 ULTRASONIC RAINFALL &amp; LEVEL MEASUREMENT MECHANISM
   </text>
   <text x="500" y="58" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
-    Acoustic Time-of-Flight Level Sensing over Funnel-Amplified Catchment Reservoir
+    Dual-Transducer Acoustic Ranging (40 kHz, 2–400 cm) over Calibrated Catchment Container
   </text>
 
   <!-- Left: Physical Mechanical Apparatus -->
@@ -48,7 +48,7 @@
     <!-- Outer Frame for vessel -->
     <rect x="0" y="0" width="440" height="560" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
     <text x="220" y="28" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13" font-weight="700">
-      Acoustic Catchment Assembly
+      HC-SR04 Catchment Assembly
     </text>
 
     <!-- Falling Raindrops Graphic -->
@@ -62,8 +62,8 @@
     </g>
 
     <!-- Catchment Funnel -->
-    <polygon points="50,75 390,75 290,170 150,170" fill="url(#funnel-metal)" stroke="#cbd5e1" stroke-width="2"/>
-    <text x="220" y="125" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">
+    <polygon points="50,75 390,75 290,160 150,160" fill="url(#funnel-metal)" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="220" y="118" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">
       Catchment Funnel (A_funnel = π · (D_f / 2)²)
     </text>
 
@@ -71,35 +71,43 @@
     <line x1="50" y1="65" x2="390" y2="65" stroke="#38bdf8" stroke-width="1.5" marker-start="url(#arrow-cyan)" marker-end="url(#arrow-cyan)"/>
     <text x="220" y="58" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="700">Diameter D_funnel = 200 mm</text>
 
-    <!-- Standoff Collar / Blind Zone Guard -->
-    <rect x="150" y="170" width="140" height="70" fill="#1e293b" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
-    <text x="220" y="210" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-size="10" font-weight="600">
-      Blind Zone Guard (&gt;20 cm)
-    </text>
+    <!-- Sensor Mounting Bracket & HC-SR04 PCB -->
+    <rect x="160" y="162" width="120" height="14" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="220" y="173" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="700">HC-SR04 PCB</text>
 
-    <!-- JSN-SR04T Sensor Transducer -->
-    <rect x="180" y="172" width="80" height="24" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
-    <text x="220" y="188" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="700">
-      JSN-SR04T
-    </text>
-
-    <!-- Acoustic Wave Emission Cone -->
-    <polygon points="200,196 240,196 280,360 160,360" fill="url(#acoustic-cone)" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+    <!-- HC-SR04 Dual Transducer Cylinders (TX and RX) -->
+    <!-- TX Transducer -->
+    <rect x="175" y="176" width="38" height="24" rx="4" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="194" cy="188" r="12" fill="#475569"/>
+    <text x="194" y="192" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="9" font-weight="700">T</text>
     
-    <!-- Acoustic Waveforms -->
-    <path d="M 205,230 Q 220,240 235,230" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
-    <path d="M 195,265 Q 220,280 245,265" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
-    <path d="M 185,300 Q 220,320 255,300" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
-    <text x="220" y="275" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="10" font-weight="600">
+    <!-- RX Transducer -->
+    <rect x="227" y="176" width="38" height="24" rx="4" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="246" cy="188" r="12" fill="#475569"/>
+    <text x="246" y="192" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="9" font-weight="700">R</text>
+
+    <!-- Blind Zone Annotation (Only 2 cm for HC-SR04) -->
+    <rect x="150" y="200" width="140" height="25" fill="#1e293b" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="220" y="217" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9" font-weight="600">
+      HC-SR04 Blind Zone (&lt; 2 cm)
+    </text>
+
+    <!-- Acoustic Wave Emission Cone from TX -->
+    <polygon points="194,200 246,200 280,360 160,360" fill="url(#acoustic-cone)" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+    
+    <!-- Waveforms -->
+    <path d="M 195,240 Q 220,250 245,240" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
+    <path d="M 185,280 Q 220,295 255,280" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
+    <path d="M 175,320 Q 220,340 265,320" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
+    <text x="220" y="290" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="10" font-weight="600">
       40 kHz Pulse Train (t_ToF)
     </text>
 
-    <!-- Collection Cylinder -->
-    <rect x="150" y="240" width="140" height="280" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+    <!-- Collection Cylinder / Beaker -->
+    <rect x="150" y="225" width="140" height="295" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
     
     <!-- Water Inside Cylinder -->
     <rect x="152" y="360" width="136" height="158" fill="url(#water-grad)"/>
-    <!-- Water Surface Line -->
     <line x1="152" y1="360" x2="288" y2="360" stroke="#bae6fd" stroke-width="2.5"/>
     <text x="220" y="440" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="700">
       Collected Rain Volume (V_t)
@@ -112,11 +120,11 @@
     <line x1="150" y1="535" x2="290" y2="535" stroke="#38bdf8" stroke-width="1.5" marker-start="url(#arrow-cyan)" marker-end="url(#arrow-cyan)"/>
     <text x="220" y="550" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="10" font-weight="700">D_cylinder = 100 mm</text>
 
-    <!-- Right Side Dimension Arrows: D_measured, h_water, H_ref -->
+    <!-- Right Side Dimension Arrows -->
     <!-- Measured Distance D_t -->
-    <line x1="315" y1="196" x2="315" y2="360" stroke="#fbbf24" stroke-width="2" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
-    <text x="325" y="280" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="700">Distance D_t</text>
-    <text x="325" y="295" fill="#fef08a" font-family="sans-serif" font-size="9">(Decreases as rain falls)</text>
+    <line x1="315" y1="200" x2="315" y2="360" stroke="#fbbf24" stroke-width="2" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+    <text x="325" y="275" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="700">Distance D_t</text>
+    <text x="325" y="290" fill="#fef08a" font-family="sans-serif" font-size="9">(Decreases as rain falls)</text>
 
     <!-- Water Height h_t -->
     <line x1="315" y1="360" x2="315" y2="518" stroke="#38bdf8" stroke-width="2" marker-start="url(#arrow-cyan)" marker-end="url(#arrow-cyan)"/>
@@ -124,11 +132,11 @@
     <text x="325" y="455" fill="#bae6fd" font-family="sans-serif" font-size="9">(Increases with rain)</text>
 
     <!-- Total Datum Height H_ref -->
-    <line x1="415" y1="196" x2="415" y2="518" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="4,2" marker-start="url(#arrow-white)" marker-end="url(#arrow-white)"/>
+    <line x1="415" y1="200" x2="415" y2="518" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="4,2" marker-start="url(#arrow-white)" marker-end="url(#arrow-white)"/>
     <text x="405" y="355" text-anchor="end" fill="#f8fafc" font-family="sans-serif" font-size="11" font-weight="700">Datum H_ref</text>
   </g>
 
-  <!-- Right: Mathematical Derivations & Engineering Logic -->
+  <!-- Right: Mathematical Derivations & HC-SR04 Details -->
   <g transform="translate(510, 85)">
     <!-- Box 1: Core Physics & Speed of Sound -->
     <rect width="450" height="120" rx="10" fill="url(#box-grad)" stroke="#0284c7" stroke-width="1.5"/>
@@ -136,7 +144,7 @@
     <text x="18" y="48" fill="#e2e8f0" font-family="monospace" font-size="11">c(T) = 331.3 + 0.606 · T_ambient  [m/s]</text>
     <text x="18" y="68" fill="#e2e8f0" font-family="monospace" font-size="11">D_t  = ( c(T) · t_ToF ) / 2       [mm or cm]</text>
     <text x="18" y="90" fill="#e2e8f0" font-family="monospace" font-size="11">h_t  = H_reference - D_t          [Water Height]</text>
-    <text x="18" y="108" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Eliminates thermal drift (&gt;7% error across seasonal temperature shifts).</text>
+    <text x="18" y="108" fill="#94a3b8" font-family="sans-serif" font-size="9.5">HC-SR04 Resolution: 3 mm | Range: 2 cm to 400 cm</text>
 
     <!-- Box 2: Geometric Funnel Amplification -->
     <rect y="135" width="450" height="135" rx="10" fill="url(#box-grad)" stroke="#10b981" stroke-width="1.5"/>
@@ -156,12 +164,12 @@
     <text x="18" y="402" fill="#fbbf24" font-family="monospace" font-size="11.5" font-weight="700">I_rain(t) = ( ΔR / Δt ) · 3600                         [mm/hr]</text>
     <text x="18" y="420" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Where Δt is sampling window in seconds (e.g., 300s for 5-min intensity).</text>
 
-    <!-- Box 4: Why Indirect Ultrasonic Beats Tipping Bucket -->
+    <!-- Box 4: HC-SR04 Prototype Features -->
     <rect y="445" width="450" height="115" rx="10" fill="url(#box-grad)" stroke="#8b5cf6" stroke-width="1.5"/>
-    <text x="18" y="470" fill="#a78bfa" font-family="sans-serif" font-size="13" font-weight="700">4. Engineering Superiority Over Tipping Buckets</text>
-    <text x="18" y="492" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Solid-State Reliability: Zero mechanical pivots to jam or corrode.</text>
-    <text x="18" y="510" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Continuous Measurement: Sub-mm tracking without discrete steps.</text>
-    <text x="18" y="528" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Zero Spillage Under Tropical Cloudbursts (&gt;100 mm/hr).</text>
-    <text x="18" y="546" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Dual Utility: Identical sensor deployed for open channel tracking.</text>
+    <text x="18" y="470" fill="#a78bfa" font-family="sans-serif" font-size="13" font-weight="700">4. HC-SR04 Physical Prototype Advantages</text>
+    <text x="18" y="492" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Ultra-low 2 cm blind zone allows compact desktop vessel mounting.</text>
+    <text x="18" y="510" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Separate TX &amp; RX barrels eliminate transducer ring-down latency.</text>
+    <text x="18" y="528" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Direct 4-pin breadboard / jumper interface (VCC, TRIG, ECHO, GND).</text>
+    <text x="18" y="546" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">✓ Echo level-shifted safely to 3.3V via 1kΩ / 2kΩ resistive divider.</text>
   </g>
 </svg>
